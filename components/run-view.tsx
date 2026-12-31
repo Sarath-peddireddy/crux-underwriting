@@ -11,7 +11,6 @@ interface Props {
   running: boolean;
   readAt?: string; // when the run shown was made, for example "December 31 at 9:12 AM"
   isOwn: boolean; // the visitor ran it, so it is not the one made before they came
-  models?: string[]; // which model did what, in the run shown
   question?: Omit<QuestionData, "sentAt" | "sampleReply">;
   sent?: boolean;
   next?: { href: string; label: string }; // where a person goes from here
@@ -56,7 +55,7 @@ export function RunView(props: Props) {
 }
 
 /** Who is working now, and every step so far. It keeps one size, and the newest step is always in view. */
-function AgentsBox({ steps, running, readAt, isOwn, models, next, onRun, notReadAgain, extra }: Props) {
+function AgentsBox({ steps, running, readAt, isOwn, next, onRun, notReadAgain, extra }: Props) {
   const box = useRef<HTMLElement>(null);
   const seconds = useSeconds(running);
   const now = workingNow(steps);
@@ -86,19 +85,13 @@ function AgentsBox({ steps, running, readAt, isOwn, models, next, onRun, notRead
         {crewOf(steps, running, notReadAgain !== null).map((w) => <WorkerCard key={w.name} worker={w} />)}
       </ol>
       <Steps steps={steps} running={running} />
-      <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line px-5 py-2 sm:px-6">
-        {running ? <p className="text-soft">A person decides when this is done.</p> : (
-          <>
-            {models && (
-              <details className="text-[15px] text-soft">
-                <summary className="py-1.5">Which AI models were used</summary>
-                <ul className="pb-2 font-doc text-sm leading-6">{models.map((m) => <li key={m}>{m}</li>)}</ul>
-              </details>
-            )}
-            {next && <Link href={next.href} className="py-2 text-[17px] text-green underline underline-offset-3 hover:text-ink">{next.label}</Link>}
-          </>
-        )}
-      </div>
+      {(running || next) && (
+        <div className="flex min-h-14 items-center justify-end border-t border-line px-5 py-3 sm:px-6">
+          {running
+            ? <p className="w-full text-soft">A person decides when this is done.</p>
+            : <Link href={next!.href} className="grid min-h-12 place-items-center rounded-control bg-green px-5 py-3 text-center text-[17px] leading-6 text-white max-sm:w-full">{next!.label}</Link>}
+        </div>
+      )}
     </section>
   );
 }

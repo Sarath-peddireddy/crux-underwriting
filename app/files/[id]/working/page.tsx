@@ -78,7 +78,6 @@ function Working({ data, tools }: { data: FileData; tools: Tools }) {
       isOwn={!data.saved}
       next={nextFor(tools.id, data)}
       extra={data.breakFile && !breaking && <PlainButton onClick={() => setBreaking(true)} disabled={running}>Try to fool it</PlainButton>}
-      models={data.working.models}
       notReadAgain={data.working.notReadAgain}
       onRun={() => run()}
       question={question ?? undefined}

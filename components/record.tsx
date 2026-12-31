@@ -37,10 +37,6 @@ export function RecordView({ data }: { data: RecordData }) {
               </tbody>
             </table>
           </Panel>
-          <details className="mt-4">
-            <summary className="py-2.5">For audit: versions used in this file</summary>
-            <ul className="font-doc text-sm leading-6">{data.versions.map((v) => <li key={v}>{v}</li>)}</ul>
-          </details>
         </div>
       </div>
     </>

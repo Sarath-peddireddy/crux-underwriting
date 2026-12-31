@@ -18,7 +18,7 @@ export interface FileData {
   confirmed: boolean;
   header: { name: string; about: string; clocks: Clocks; mood: Mood; chip: string };
   email: EmailData;
-  working: { documents: DocumentView[]; steps: RunStep[]; ranAt: string | null; models: string[]; notReadAgain: string | null };
+  working: { documents: DocumentView[]; steps: RunStep[]; ranAt: string | null; notReadAgain: string | null };
   saved: SavedLabel | null;
   question: QuestionData | null;
   duplicate: DuplicateData | null;

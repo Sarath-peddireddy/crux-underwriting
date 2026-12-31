@@ -31,7 +31,6 @@ export function recordData(file: LoadedFile, events: SavedEvent[], zone: string)
       recommended: { text: "Shown once a decision is saved", detail: "It is kept as it was at that moment." },
       information: { text: "Shown once a decision is saved", detail: "", documents: [] },
       events: timeline,
-      versions: ["Kept with the decision"],
       saved,
     };
   }
@@ -56,13 +55,6 @@ export function recordData(file: LoadedFile, events: SavedEvent[], zone: string)
     },
     events: timeline,
     saved: run.saved ? { from: dayAndTime(run.startedAt, zone), runHref: null } : null,
-    versions: [
-      `Appetite guide ${guideVersion}`,
-      ...run.versions.models,
-      `Prompts: ${run.versions.prompts.join(", ")}`,
-      `Agent run ${run.id}, ${dayAndTime(run.startedAt, zone, true)}${run.saved ? ", made before this visit" : ""}`,
-      ...documents.map((d) => `${titleOf(d.name)}, version ${d.version}, fingerprint ${d.sha256.slice(0, 12)}`),
-    ],
   };
 }
 

@@ -23,7 +23,6 @@ export async function GET(request: Request, { params }: Params<"id">) {
         documents: documentViews(id, file.documents, file.run?.result.fields ?? null, file.run?.result ?? null),
         steps: file.run?.steps ?? [],
         ranAt: file.run && file.runIsOwn ? dayAndTime(file.run.startedAt, zone) : null,
-        models: file.run?.versions.models ?? [],
         notReadAgain: isDecided(file) ? NOT_READ_AGAIN : null,
       },
       saved: savedLabel(file, zone),

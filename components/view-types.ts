@@ -192,7 +192,6 @@ export interface RecordData {
   notChased?: { text: string; detail: string } | null; // something was missing, and nobody asked for it
   information: { text: string; detail: string; documents: Source[] };
   events: RecordEvent[];
-  versions: string[];
   saved?: SavedLabel | null;
 }
 

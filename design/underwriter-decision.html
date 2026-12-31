@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Underwriter decision, Delmar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+a{color:#063B28;text-underline-offset:3px}a:hover{color:#1F2022}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #063B28;outline-offset:2px}
+.f{border-collapse:separate;border-spacing:0;overflow:clip}
+.f tbody tr:last-child th,.f tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="background: #FAFAF9; color: #1F2022; font-family: Figtree, Inter, sans-serif; font-size: 16px; line-height: 24px; min-height: 100vh">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E1DE; padding: 12px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px">
+    <div style="display: flex; align-items: center; gap: 12px; font-size: 18px"><span style="width: 34px; height: 34px; border-radius: 5px; background: #063B28; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500">TC</span><span>Tarnfield</span></div>
+    <nav style="display: flex; gap: 28px"><a href="Inbox.dc.html" style="text-decoration: none; padding: 10px 0">Inbox</a><a href="Record.dc.html" style="text-decoration: none; padding: 10px 0; color: #6B675F">Records</a></nav>
+  </div>
+  <label style="display: flex; align-items: center; gap: 10px; color: #6B675F">Working as
+    <select style="font-family: inherit; font-size: 16px; color: #1F2022; background: #FFFFFF; border: 1px solid #CFCCC7; border-radius: 4px; padding: 10px 12px; min-height: 44px"><option>Underwriting assistant</option><option>Underwriter, up to $10m</option><option selected="selected">Senior underwriter, up to $50m</option><option>Chief Underwriting Officer</option><option>Compliance, read only</option></select>
+  </label>
+</header>
+<main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 36px 48px 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; padding-bottom: 28px">
+  <div><h1 style="margin: 0; font-size: 36px; line-height: 42px; letter-spacing: -0.02em; font-weight: 400">Delmar Print Works</h1><div style="color: #6B675F; font-size: 17px; margin-top: 4px">Commercial printing, 3 locations in Ohio. $18.4m, confirmed by the assistant.</div></div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px 36px; align-items: center">
+    <div><div style="font-size: 15px; line-height: 20px; color: #6B675F">First reply</div><div>Sent at 9:11</div></div>
+    <div><div style="font-size: 15px; line-height: 20px; color: #6B675F">Ready to decide</div><div>{{ readyText }}</div></div>
+    <sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 8px; background: #FFF3C9; color: #1F2022; border-radius: 4px; padding: 6px 11px; font-size: 15px; line-height: 20px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #8A6A00; flex: none"></span>One question open</span></sc-if>
+    <sc-if value="{{ replied }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 8px; background: #DDEFE3; color: #1F2022; border-radius: 4px; padding: 6px 11px; font-size: 15px; line-height: 20px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #063B28; flex: none"></span>Ready to decide</span></sc-if>
+  </div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+    <section style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 32px">
+      <h2 style="margin: 0; font-size: 30px; line-height: 42px; letter-spacing: -0.018em; font-weight: 400">This turns on <span style="background: #FFDF6B; padding: 2px 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone">how old the Akron building and its pipes are</span></h2>
+      <p style="margin: 10px 0 0; color: #6B675F; font-size: 17px; line-height: 26px; max-width: 700px">A pipe burst there in 2024. The guide lets a senior quote only if the pipes are 40 years old or newer.</p>
+      <div style="margin-top: 26px">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 10px"><label for="yr" style="font-size: 17px">Try a year: <span style="font-size: 22px">{{ year }}</span></label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer"><input type="checkbox" checked="{{ fixed }}" onChange="{{ toggleFixed }}" style="width: 20px; height: 20px; accent-color: #063B28">Pipes, wiring and roof replaced since 2002</label></div>
+        <input id="yr" type="range" min="1940" max="2026" value="{{ year }}" onChange="{{ setYear }}" onInput="{{ setYear }}" style="width: 100%; margin: 0; height: 32px; accent-color: #063B28">
+        <div style="display: flex; gap: 2px; height: 76px; margin-top: 4px">
+          <sc-if value="{{ notFixed }}" hint-placeholder-val="{{ true }}"><div style="width: 54.65%; flex: none; background: {{ bCuo }}; color: {{ fCuo }}; padding: 14px 18px; box-sizing: border-box; border-radius: 4px 0 0 4px; font-size: 18px; line-height: 23px">Chief Underwriting Officer decides</div></sc-if>
+          <div style="flex: 1; min-width: 0; background: {{ bSen }}; color: {{ fSen }}; padding: 14px 18px; box-sizing: border-box; border-radius: 0 4px 4px 0; font-size: 18px; line-height: 23px">A senior underwriter can quote</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 15px; color: #6B675F; margin-top: 8px; position: relative"><span>1940</span><sc-if value="{{ notFixed }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 54.65%; color: #1F2022">1987</span></sc-if><span>2026</span></div>
+        <p aria-live="polite" style="margin: 18px 0 0; font-size: 20px; line-height: 28px; letter-spacing: -0.01em">{{ outcome }}</p>
+      </div>
+    </section>
+    <section style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 24px 32px 12px"><h2 style="margin: 0; font-size: 22px; line-height: 28px; letter-spacing: -0.012em; font-weight: 400">What we know</h2>
+      <div style="overflow-x: auto"><table class="f" style="width: 100%; min-width: 560px; margin-top: 8px; line-height: 22px; text-align: left"><tbody>
+      <tr><th scope="row" style="width: 26%; font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Insured value</th><td style="width: 42%; font-size: 17px; padding: 12px; border-bottom: 1px solid #E3E1DE">$18.4m</td><td style="width: 32%; font-size: 15px; padding: 12px 0; border-bottom: 1px solid #E3E1DE">Added up from the locations sheet</td></tr>
+      <tr><th scope="row" style="font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Claims, last 5 years</th><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">1, burst pipe, Akron, $84,000</td><td style="font-size: 15px; padding: 12px 0; border-bottom: 1px solid #E3E1DE"><a href="#c">Claims history, page 1</a></td></tr>
+      <tr><th scope="row" style="font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Year built</th><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">2004, 1998, Akron missing</td><td style="font-size: 15px; padding: 12px 0; border-bottom: 1px solid #E3E1DE"><a href="#l">Locations sheet, rows 4 to 6</a></td></tr>
+      <tr><th scope="row" style="font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Sprinklers</th><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">All 3</td><td style="font-size: 15px; padding: 12px 0; border-bottom: 1px solid #E3E1DE"><a href="#n">Covering note</a></td></tr>
+      <tr><th scope="row" style="font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Years in business</th><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">22</td><td style="font-size: 15px; padding: 12px 0; border-bottom: 1px solid #E3E1DE"><a href="#a">Form, page 1</a></td></tr>
+      </tbody></table></div>
+    </section>
+  </div>
+  <aside style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+    <sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}">
+    <section style="background: #FFF3C9; border-radius: 8px; padding: 24px 28px"><h2 style="margin: 0; font-size: 20px; line-height: 26px; letter-spacing: -0.012em; font-weight: 400">Waiting on Halden Brokerage</h2>
+      <p style="margin: 8px 0 18px">One question, sent at 9:11.</p><button onClick="{{ reply }}" style="font-family: inherit; font-size: 16px; line-height: 20px; background: #FFFFFF; color: #1F2022; border: 1px solid #CFCCC7; border-radius: 4px; padding: 13px 18px; cursor: pointer; text-decoration: none; text-align: center; box-sizing: border-box">Show a sample reply</button></section></sc-if>
+    <sc-if value="{{ replied }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #DDEFE3; border-radius: 8px; padding: 24px 28px"><h2 style="margin: 0; font-size: 20px; line-height: 26px; letter-spacing: -0.012em; font-weight: 400">Halden Brokerage replied</h2>
+      <p style="margin: 10px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 23px">“Akron was built in 1991. Nothing replaced since.”</p>
+      <p style="margin: 12px 0 0">The pipes are under 40 years old. The guide lets a senior quote.</p></section></sc-if>
+    <sc-if value="{{ undecided }}" hint-placeholder-val="{{ true }}">
+    <section style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 28px"><h2 style="margin: 0; font-size: 26px; line-height: 33px; letter-spacing: -0.012em; font-weight: 400">Your decision</h2>
+      <div style="margin-top: 14px">
+      <sc-if value="{{ replied }}" hint-placeholder-val="{{ false }}"><label style="display: flex; gap: 14px; padding: 15px 0; border-top: 1px solid #E3E1DE; cursor: pointer"><input type="radio" name="decision" checked="{{ isQuote }}" onChange="{{ pickQuote }}" style="width: 20px; height: 20px; margin: 4px 0 0; accent-color: #063B28; flex: none"><span><span style="display: block; font-size: 20px; line-height: 27px">Quote</span><span style="display: block; color: #6B675F">Offer terms to the broker.</span></span></label></sc-if>
+      <sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 14px; padding: 15px 0; border-top: 1px solid #E3E1DE; color: #6B675F"><span style="width: 20px; height: 20px; margin-top: 4px; border-radius: 50%; border: 1px solid #CFCCC7; background: #F1F0EE; box-sizing: border-box; flex: none"></span><span><span style="display: block; font-size: 20px; line-height: 27px">Quote</span><span style="display: block">Not until the Akron question is answered.</span></span></div></sc-if>
+      <label style="display: flex; gap: 14px; padding: 15px 0; border-top: 1px solid #E3E1DE; cursor: pointer"><input type="radio" name="decision" checked="{{ isRefer }}" onChange="{{ pickRefer }}" style="width: 20px; height: 20px; margin: 4px 0 0; accent-color: #063B28; flex: none"><span><span style="display: block; font-size: 20px; line-height: 27px">Refer</span><span style="display: block; color: #6B675F">Send to the Chief Underwriting Officer.</span></span></label>
+      <label style="display: flex; gap: 14px; padding: 15px 0; border-top: 1px solid #E3E1DE; cursor: pointer"><input type="radio" name="decision" checked="{{ isDecline }}" onChange="{{ pickDecline }}" style="width: 20px; height: 20px; margin: 4px 0 0; accent-color: #063B28; flex: none"><span><span style="display: block; font-size: 20px; line-height: 27px">Decline</span><span style="display: block; color: #6B675F">Say no to the broker.</span></span></label></div>
+      <label for="why" style="display: block; padding-top: 14px; border-top: 1px solid #E3E1DE">Your reason, kept in the record</label>
+      <textarea id="why" rows="3" value="{{ reason }}" onChange="{{ setReason }}" style="width: 100%; box-sizing: border-box; font-family: inherit; font-size: 16px; line-height: 22px; border: 1px solid #A8A298; border-radius: 4px; padding: 10px; margin: 8px 0 16px; resize: vertical; background: #FFFFFF; color: #1F2022"></textarea>
+      <sc-if value="{{ can }}" hint-placeholder-val="{{ false }}"><button onClick="{{ decide }}" style="font-family: inherit; font-size: 17px; line-height: 22px; background: #063B28; color: #FFFFFF; border: 1px solid #063B28; border-radius: 4px; padding: 14px 20px; cursor: pointer; text-decoration: none; text-align: center; box-sizing: border-box; width: 100%">{{ label }}</button></sc-if>
+      <sc-if value="{{ cannot }}" hint-placeholder-val="{{ true }}"><button disabled style="width: 100%; font-family: inherit; font-size: 17px; line-height: 22px; background: #F1F0EE; color: #6B675F; border: 1px solid #F1F0EE; border-radius: 4px; padding: 14px 18px">Choose, and give a reason</button></sc-if>
+    </section></sc-if>
+    <sc-if value="{{ decided }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #063B28; color: #FFFFFF; border-radius: 8px; padding: 28px"><h2 style="margin: 0; font-size: 26px; line-height: 33px; letter-spacing: -0.012em; font-weight: 400">{{ doneText }}</h2>
+      <p style="margin: 10px 0 20px">Saved with your reason and everything known at this moment.</p><button onClick="{{ reset }}" style="font-family: inherit; font-size: 16px; line-height: 20px; background: #FFFFFF; color: #1F2022; border: 1px solid #CFCCC7; border-radius: 4px; padding: 13px 18px; cursor: pointer; text-decoration: none; text-align: center; box-sizing: border-box">Start this file again</button></section></sc-if>
+  </aside>
+</div>
+<div style="margin-top: 36px; font-size: 15px; color: #6B675F">Sample data. The guide’s building rules are our assumption, not Tarnfield’s.</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1130}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { year: 1962, fixed: false, replied: false, pick: null, reason: '', decided: false }; }
+  renderVals() {
+    const s = this.state;
+    const cuo = !s.fixed && s.year < 1987;
+    const verb = { Quote: 'Quote this file', Refer: 'Refer this file', Decline: 'Decline this file' };
+    const past = { Quote: 'You quoted this file', Refer: 'You referred this file', Decline: 'You declined this file' };
+    const ok = s.pick !== null && s.reason.trim().length > 3;
+    return {
+      year: s.year, fixed: s.fixed, notFixed: !s.fixed,
+      bCuo: cuo ? '#063B28' : '#ECEAE6', fCuo: cuo ? '#FFFFFF' : '#5C5850', bSen: cuo ? '#ECEAE6' : '#063B28', fSen: cuo ? '#5C5850' : '#FFFFFF',
+      outcome: 'Built in ' + s.year + (s.fixed ? ', all replaced since 2002: ' : ', nothing replaced: ') + (cuo ? 'an exception, so the Chief Underwriting Officer decides.' : 'a senior underwriter can quote.'),
+      setYear: (e) => this.setState({ year: Number(e.target.value) }),
+      toggleFixed: () => this.setState({ fixed: !s.fixed }),
+      replied: s.replied, waiting: !s.replied,
+      readyText: s.replied ? 'Yes' : 'No, waiting on broker',
+      reply: () => this.setState({ replied: true, year: 1991, fixed: false }),
+      isQuote: s.pick === 'Quote', isRefer: s.pick === 'Refer', isDecline: s.pick === 'Decline',
+      pickQuote: () => this.setState({ pick: 'Quote' }), pickRefer: () => this.setState({ pick: 'Refer' }), pickDecline: () => this.setState({ pick: 'Decline' }),
+      reason: s.reason, setReason: (e) => this.setState({ reason: e.target.value }),
+      can: ok, cannot: !ok, label: verb[s.pick] || '',
+      undecided: !s.decided, decided: s.decided, doneText: past[s.pick] || '',
+      decide: () => this.setState({ decided: true }),
+      reset: () => this.setState({ year: 1962, fixed: false, replied: false, pick: null, reason: '', decided: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

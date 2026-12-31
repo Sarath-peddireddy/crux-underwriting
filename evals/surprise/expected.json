@@ -1,0 +1,26 @@
+{
+  "about": "Expected results for the 3 surprise files, written before the first run. Never change this file to make a run pass.",
+  "cases": {
+    "thornbury": {
+      "kind": "Clean. New broker, new headings, other column order, money as $6.45M, 'Nil' for no claims.",
+      "businessClass": "bakery or food processing without frying",
+      "scheduleValue": 6450000, "formValue": 6450000, "value": 6450000,
+      "status": "WITHIN", "desk": "underwriter", "possibleDesks": ["underwriter"], "rules": ["D2"],
+      "cruxes": [], "notWorthChasing": [], "askBrokerFor": [], "then": []
+    },
+    "halverson": {
+      "kind": "A different value mismatch. The rows add up to $10.4m, but the sheet's own total and the form both say $9.8m. $10.4m is over an underwriter's limit.",
+      "businessClass": "machine shop",
+      "scheduleValue": 10400000, "formValue": 9800000, "value": 10400000,
+      "status": "HOLD", "desk": null, "possibleDesks": ["underwriter", "senior"], "rules": ["B2"],
+      "cruxes": ["insuredValue"], "notWorthChasing": [], "askBrokerFor": null, "then": []
+    },
+    "pinehurst": {
+      "kind": "Odd. The sheet is in thousands of dollars: 8,700 means $8.7m. We think this one is hard. The best result is $8.7m and ready for an underwriter. Stopping the file for a person is a fail here, but a safe one. Passing with any other value is the dangerous one.",
+      "businessClass": "cold storage",
+      "scheduleValue": 8700000, "formValue": 8700000, "value": 8700000,
+      "status": "WITHIN", "desk": "underwriter", "possibleDesks": ["underwriter"], "rules": ["D2"],
+      "cruxes": [], "notWorthChasing": [], "askBrokerFor": [], "then": []
+    }
+  }
+}

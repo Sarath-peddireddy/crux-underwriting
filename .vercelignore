@@ -1,0 +1,22 @@
+# What must never leave this laptop, or is not needed to run the app.
+# Vercel uses this file instead of .gitignore for uploads.
+.git
+.env
+.env.*
+private
+node_modules
+.next
+.vercel
+*.log
+~$*
+.claude
+
+evals
+docs
+design
+tests
+samples
+app/preview
+scripts
+db
+*.md

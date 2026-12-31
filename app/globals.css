@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* The theme from docs/theme.md. Use these names, never raw hex values in components. */
+@theme {
+  --font-sans: "Figtree Variable", Figtree, ui-sans-serif, system-ui, sans-serif;
+  --font-doc: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: #fafaf9;
+  --color-ink: #1f2022;
+  --color-soft: #6b675f;
+  --color-line: #e3e1de;
+  --color-edge: #cfccc7;
+  --color-green: #063b28; /* brand, main action */
+  --color-leaf: #ddefe3; /* checked by a person, ready */
+  --color-read: #eceae6; /* read by Crux, not checked yet */
+  --color-marker: #ffdf6b; /* the crux, nothing else */
+  --color-ask: #fff3c9; /* a question is open */
+  --color-rust: #b3310f; /* stopped or missing */
+  --color-rust-tint: #f7e4de;
+  --color-quiet: #f1f0ee;
+
+  --radius-panel: 8px;
+  --radius-control: 4px;
+}
+
+@layer base {
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-weight: 400; }
+  h1, h2, h3 { font-weight: 400; }
+  button, select, label, summary, input[type="radio"], input[type="checkbox"], input[type="range"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input[type="radio"], input[type="checkbox"], input[type="range"] { accent-color: var(--color-green); }
+  :focus-visible { outline: 2px solid var(--color-green); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-30T17:14:19.098Z",
+  "where": "laptop",
+  "results": [
+    {
+      "number": 1,
+      "passed": false,
+      "seconds": 13.2,
+      "ending": "Gemini and its backup model did not answer because of heavy use right now.",
+      "shown": "a saved run, labelled December 30 at 16:48",
+      "models": [
+        "Reader and investigator: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on OpenRouter"
+      ],
+      "runId": null,
+      "checks": {
+        "the run finished, and is what the page shows": false,
+        "found $9.6m on the form": true,
+        "added the locations up to $10.7m": true,
+        "matched the gap to the new CNC line": true,
+        "stopped, waiting for a person": true,
+        "refused a quote before the value was confirmed": true,
+        "refused the lower value without a reason": false
+      },
+      "steps": [],
+      "explain": "The insured value differs because the schedule of values includes a $1,100,000 new CNC line at Turnbull Lane, which is mentioned in the covering note but omitted from the application form total. At $10.7m, the file is over an underwriter’s $10m limit.",
+      "brokerDraft": "Could you please confirm if the insured value should be $10,700,000 to include the new CNC line at Turnbull Lane, as stated in the schedule of values, rather than the $9,600,000 shown on the application form?",
+      "evidence": [
+        {
+          "title": "Application form",
+          "lines": [
+            {
+              "text": [
+                "USD 9.6 million"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Form, page 1",
+            "href": "/api/documents/kessler/application-form.pdf#page=1"
+          }
+        },
+        {
+          "title": "Locations sheet, Turnbull Lane",
+          "lines": [
+            {
+              "text": [
+                "Building"
+              ],
+              "amount": "$700,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Contents"
+              ],
+              "amount": "$300,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Business income"
+              ],
+              "amount": "$100,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "New CNC line"
+              ],
+              "amount": "$1,100,000",
+              "marked": true
+            }
+          ],
+          "source": {
+            "label": "Locations sheet, row 8",
+            "href": "/files/kessler/sheet/schedule-of-values.xlsx?row=8#row-8"
+          }
+        },
+        {
+          "title": "Covering note",
+          "lines": [
+            {
+              "text": [
+                "“It has been a good year for them. A ",
+                {
+                  "mark": "new CNC line"
+                },
+                " went in at Turnbull Lane in October and is already running”"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Covering note, page 1",
+            "href": "/api/documents/kessler/covering-note.pdf#page=1"
+          }
+        }
+      ]
+    }
+  ]
+}

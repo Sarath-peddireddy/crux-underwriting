@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-31T01:30:48.585Z",
+  "where": "laptop",
+  "results": [
+    {
+      "id": "ridgeway",
+      "passed": true,
+      "seconds": 20.5,
+      "runId": "0bba77ef-3bad-4cf6-9a5b-cc07685cc5d3",
+      "wrong": [],
+      "got": {
+        "businessClass": "bakery or food processing without frying",
+        "scheduleValue": 8300000,
+        "formValue": 8300000,
+        "status": "WITHIN",
+        "desk": "underwriter",
+        "possibleDesks": "underwriter",
+        "rules": "D2",
+        "cruxes": "none",
+        "notWorthChasing": "Millrace Drive.yearBuilt"
+      },
+      "want": {
+        "businessClass": "bakery or food processing without frying",
+        "scheduleValue": 8300000,
+        "formValue": 8300000,
+        "status": "WITHIN",
+        "desk": "underwriter",
+        "possibleDesks": [
+          "underwriter"
+        ],
+        "rules": [
+          "D2"
+        ],
+        "cruxes": [],
+        "notWorthChasing": [
+          "Millrace Drive.yearBuilt"
+        ],
+        "askBrokerFor": [],
+        "then": []
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 28 details.",
+        "[Source check] Checked 28 details against the papers. 1 could not be matched: Business.",
+        "[Second reader, a different AI] Read the insured value separately, without seeing the first answer. Same result: $8.3m on the form, $8.3m on the locations sheet.",
+        "[Duplicate check] Looked in the policy system. This business is not there yet.",
+        "[Authority limits] This goes to: Underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] Checked the policy system again. This business is not there.",
+        "[Investigator] Added up 2 locations: $8.3m.",
+        "[Investigator] Looked again at the covering note.",
+        "[Investigator] Something is missing, but no answer would change the outcome. Not chased."
+      ],
+      "investigation": {
+        "gap": null,
+        "steps": 4,
+        "summary": "Totals agree and are within limits, but the year built for Millrace Drive is unknown.",
+        "rejected": [],
+        "unresolved": [
+          "Millrace Drive.yearBuilt"
+        ],
+        "broker_question": null
+      },
+      "models": [
+        "Reader: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on Groq",
+        "Investigator: gemini-3.5-flash-lite"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "at": "2026-12-30T17:20:39.468Z",
+  "where": "public",
+  "results": [
+    {
+      "number": 1,
+      "passed": true,
+      "seconds": 38.1,
+      "ending": "finished",
+      "shown": "this live run",
+      "models": [
+        "Reader: gemini-3.1-flash-lite",
+        "Second reader: openai/gpt-oss-120b on Groq",
+        "Investigator: gemini-3.1-flash-lite"
+      ],
+      "runId": "cb906f64-fbb1-4b2d-a823-ca19dbc6c823",
+      "checks": {
+        "the run finished, and is what the page shows": true,
+        "found $9.6m on the form": true,
+        "added the locations up to $10.7m": true,
+        "matched the gap to the new CNC line": true,
+        "stopped, waiting for a person": true,
+        "refused a quote before the value was confirmed": true,
+        "refused the lower value without a reason": true
+      },
+      "steps": [
+        {
+          "after": 10.2,
+          "who": "Reader",
+          "text": "Read all 4 documents and filled in 35 details.",
+          "time": {
+            "total": 9.2,
+            "model": 5.1,
+            "waiting": 4.1,
+            "retries": [
+              "503",
+              "503"
+            ]
+          }
+        },
+        {
+          "after": 10.2,
+          "who": "Model switch, plain code",
+          "text": "gemini-3.5-flash-lite was busy twice, so gemini-3.1-flash-lite does the rest of this run."
+        },
+        {
+          "after": 10.2,
+          "who": "Quote check, plain code",
+          "text": "Checked 35 quotes. Each one is really in the document.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 10.2,
+          "who": "Second reader, a different model",
+          "text": "Read the insured value separately, without seeing the first answer. Same result: $9.6m on the form, $10.7m on the locations sheet.",
+          "time": {
+            "total": 9.3,
+            "model": 1.7,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 10.2,
+          "who": "Duplicate check, plain code",
+          "text": "Looked in the policy system. This business is not there yet.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 10.3,
+          "who": "Rule B2, plain code",
+          "text": "The insured value does not match: Schedule of values $10.7m, Application form $9.6m, Total written on the sheet $10.7m. Stopped until this is settled.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 10.3,
+          "who": "Authority rule, plain code",
+          "text": "Depending on the answer, this goes to: Underwriter or Senior underwriter. An underwriter’s limit is $10m.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 11,
+          "who": "Investigator",
+          "text": "Looked again at the application form.",
+          "time": {
+            "total": 0.7,
+            "model": 0.7,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 11.5,
+          "who": "Investigator",
+          "text": "Looked again at the covering note.",
+          "time": {
+            "total": 0.5,
+            "model": 0.5,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 12.2,
+          "who": "Investigator",
+          "text": "Added up 3 locations: $10.7m.",
+          "time": {
+            "total": 0.6,
+            "model": 0.6,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 37,
+          "who": "Investigator",
+          "text": "Looked again at the locations sheet.",
+          "time": {
+            "total": 24.9,
+            "model": 0.6,
+            "waiting": 24.3,
+            "retries": [
+              "503",
+              "503",
+              "503"
+            ]
+          }
+        },
+        {
+          "after": 38.1,
+          "who": "Investigator",
+          "text": "Matched the $1.1m gap to “New CNC line” at Turnbull Lane, in the locations sheet.",
+          "time": {
+            "total": 0.9,
+            "model": 0.9,
+            "waiting": 0,
+            "retries": []
+          }
+        }
+      ],
+      "explain": "The application form and the schedule of values have different total insured values. The difference is accounted for by the new CNC line at Turnbull Lane, which is included in the schedule but not in the application form total. At $10.7m, the file is over an underwriter’s $10m limit.",
+      "brokerDraft": "The application form states a total insured value of $9.6 million, but the schedule of values totals $10.7 million. Could you please confirm the correct total insured value to be used for the policy?",
+      "evidence": [
+        {
+          "title": "Application form",
+          "lines": [
+            {
+              "text": [
+                "USD 9.6 million"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Form, page 1",
+            "href": "/api/documents/kessler/application-form.pdf#page=1"
+          }
+        },
+        {
+          "title": "Locations sheet, Turnbull Lane",
+          "lines": [
+            {
+              "text": [
+                "Building"
+              ],
+              "amount": "$700,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Contents"
+              ],
+              "amount": "$300,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Business income"
+              ],
+              "amount": "$100,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "New CNC line"
+              ],
+              "amount": "$1,100,000",
+              "marked": true
+            }
+          ],
+          "source": {
+            "label": "Locations sheet, row 8",
+            "href": "/files/kessler/sheet/schedule-of-values.xlsx?row=8#row-8"
+          }
+        }
+      ]
+    }
+  ]
+}

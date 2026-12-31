@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agents working, Delmar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+a{color:#063B28;text-underline-offset:3px}a:hover{color:#1F2022}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #063B28;outline-offset:2px}
+.f{border-collapse:separate;border-spacing:0;overflow:clip}
+.f tbody tr:last-child th,.f tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="background: #FAFAF9; color: #1F2022; font-family: Figtree, Inter, sans-serif; font-size: 16px; line-height: 24px; min-height: 100vh">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E1DE; padding: 12px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px">
+    <div style="display: flex; align-items: center; gap: 12px; font-size: 18px"><span style="width: 34px; height: 34px; border-radius: 5px; background: #063B28; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500">TC</span><span>Tarnfield</span></div>
+    <nav style="display: flex; gap: 28px"><a href="Inbox.dc.html" style="text-decoration: none; padding: 10px 0">Inbox</a><a href="Record.dc.html" style="text-decoration: none; padding: 10px 0; color: #6B675F">Records</a></nav>
+  </div>
+  <label style="display: flex; align-items: center; gap: 10px; color: #6B675F">Working as
+    <select style="font-family: inherit; font-size: 16px; color: #1F2022; background: #FFFFFF; border: 1px solid #CFCCC7; border-radius: 4px; padding: 10px 12px; min-height: 44px"><option selected="selected">Underwriting assistant</option><option>Underwriter, up to $10m</option><option>Senior underwriter, up to $50m</option><option>Chief Underwriting Officer</option><option>Compliance, read only</option></select>
+  </label>
+</header>
+<main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 36px 48px 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; padding-bottom: 28px">
+  <div><h1 style="margin: 0; font-size: 36px; line-height: 42px; letter-spacing: -0.02em; font-weight: 400">Delmar Print Works</h1><div style="color: #6B675F; font-size: 17px; margin-top: 4px">Commercial printing, 3 locations in Ohio. Sent by Halden Brokerage, today at 9:05.</div></div>
+  <button onClick="{{ run }}" style="font-family: inherit; font-size: 16px; line-height: 20px; background: #FFFFFF; color: #1F2022; border: 1px solid #CFCCC7; border-radius: 4px; padding: 13px 18px; cursor: pointer; text-decoration: none; text-align: center; box-sizing: border-box">{{ runLabel }}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+  <section style="flex: 999 1 560px; min-width: 0">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px"><div style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 20px 22px"><div style="font-size: 17px; margin-bottom: 12px">Application form</div><div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 27px"><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Business</span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">Commercial printing</span></div><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Years in business</span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">22</span></div><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Locations</span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">3</span></div><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Total insured value</span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">$18.4m</span></div></div></div><div style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 20px 22px"><div style="font-size: 17px; margin-bottom: 12px">Locations sheet</div><div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 27px"><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Dayton, built 2004</span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">7,200,000</span></div><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Toledo, built 1998</span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">6,100,000</span></div><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Akron, built&nbsp;<span style="background: {{ gap }}; color: #1F2022; padding: 0 14px">&nbsp;</span></span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">5,100,000</span></div></div></div><div style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 20px 22px"><div style="font-size: 17px; margin-bottom: 12px">Claims history</div><div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 27px"><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">February 2024, Akron</span><span style="background: {{ r5 }}; padding: 0 6px; margin-right: -6px">Burst pipe</span></div><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Paid</span><span style="background: {{ r5 }}; padding: 0 6px; margin-right: -6px">$84,000</span></div><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Status</span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">Closed</span></div></div></div><div style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 20px 22px"><div style="font-size: 17px; margin-bottom: 12px">Covering note</div><div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 27px"><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Cover from</span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">March 1, 2027</span></div><div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #6B675F">Sprinklers</span><span style="background: {{ r1 }}; padding: 0 6px; margin-right: -6px">All 3</span></div></div></div></div>
+    <div style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 28px 32px; margin-top: 24px; opacity: {{ ask }}">
+      <div style="font-size: 26px; line-height: 38px; letter-spacing: -0.015em">Ask only this: <span style="background: #FFDF6B; padding: 2px 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone">what year was the Akron building built, and when were its pipes, wiring and roof last replaced?</span></div>
+      <p style="margin: 14px 0 22px; color: #6B675F; font-size: 17px; line-height: 26px">Old pipes would send this file to the Chief Underwriting Officer. Newer ones keep it with a senior underwriter.</p>
+      <a href="Decision.dc.html" style="font-family: inherit; font-size: 17px; line-height: 22px; background: #063B28; color: #FFFFFF; border: 1px solid #063B28; border-radius: 4px; padding: 14px 20px; cursor: pointer; text-decoration: none; text-align: center; box-sizing: border-box; display: inline-block">Send to Halden Brokerage</a>
+    </div>
+  </section>
+  <aside style="flex: 1 1 420px; min-width: 0">
+    <h2 style="margin: 0; font-size: 22px; line-height: 28px; letter-spacing: -0.012em; font-weight: 400">What Crux is doing</h2>
+    <ol style="list-style: none; margin: 18px 0 0; padding: 0">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="7">
+        <li style="display: flex; gap: 16px; padding: 15px 0; border-top: 1px solid #E3E1DE; opacity: {{ s.op }}">
+          <span style="width: 12px; height: 12px; margin-top: 6px; border-radius: 50%; flex: none; box-sizing: border-box; background: {{ s.dot }}; border: 2px solid {{ s.ring }}"></span>
+          <span><span style="display: block; font-size: 17px; line-height: 25px">{{ s.text }}</span><span style="display: block; font-size: 15px; line-height: 21px; color: #6B675F">{{ s.who }}</span></span>
+        </li>
+      </sc-for>
+    </ol>
+  </aside>
+</div>
+<div style="margin-top: 36px; font-size: 15px; color: #6B675F">Sample data. In the product these steps come from the real run, in the order they happened.</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1010}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: 7, on: false }; }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const t = this.state.t;
+    const list = [
+      ['Opened 4 documents and filled in the details.', 'Reader'],
+      ['Year built at Akron is not in any document.', 'Reader'],
+      ['Read the insured value again, without seeing the first answer. Same result: $18.4m.', 'Second reader, a different model'],
+      ['$18.4m is over $10m, so an underwriter cannot decide this alone.', 'Authority rule, plain code'],
+      ['The one claim was a burst pipe, and it was at Akron.', 'Investigator'],
+      ['Tried each possible build year. The answer changes who can decide.', 'Investigator, using the guide'],
+      ['Wrote one question for the broker. Left everything else alone.', 'Investigator']
+    ];
+    return {
+      steps: list.map((x, i) => ({ text: x[0], who: x[1], op: i < t ? 1 : (i === t && this.state.on ? 1 : 0.35), dot: i < t ? '#063B28' : '#FFFFFF', ring: i <= t ? '#063B28' : '#A8A298' })),
+      r1: t >= 1 ? '#ECEAE6' : 'transparent',
+      r5: t >= 5 ? '#ECEAE6' : 'transparent',
+      gap: t >= 2 ? '#FFDF6B' : '#F1F0EE',
+      ask: t >= 7 ? 1 : 0.25,
+      runLabel: this.state.on ? 'Reading now' : 'Read it again, live',
+      run: () => {
+        if (this.state.on) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ t: 7 }); return; }
+        this.setState({ t: 0, on: true });
+        clearInterval(this.timer);
+        this.timer = setInterval(() => {
+          const n = this.state.t + 1;
+          this.setState({ t: n, on: n < 7 });
+          if (n >= 7) clearInterval(this.timer);
+        }, 1300);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

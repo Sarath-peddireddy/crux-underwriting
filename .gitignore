@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.vercel/
+.env
+.env.*
+!.env.example
+private/
+*.log
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+~$*
+PROGRESS.md

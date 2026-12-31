@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-31T01:40:40.417Z",
+  "where": "laptop",
+  "results": [
+    {
+      "id": "delmar with the sample reply",
+      "passed": true,
+      "seconds": 36.8,
+      "runId": "e69f2699-d8cf-45f8-bf3e-094511175f8f",
+      "want": {
+        "businessClass": "commercial printing",
+        "scheduleValue": 18400000,
+        "formValue": 18400000,
+        "status": "WITHIN",
+        "desk": "senior",
+        "rules": [
+          "D2"
+        ],
+        "cruxes": [],
+        "askBrokerFor": []
+      },
+      "got": {
+        "businessClass": "commercial printing",
+        "scheduleValue": 18400000,
+        "formValue": 18400000,
+        "status": "WITHIN",
+        "desk": "senior",
+        "possibleDesks": "senior",
+        "rules": "D2",
+        "cruxes": "none",
+        "notWorthChasing": "none"
+      },
+      "wrong": [],
+      "silent": false,
+      "above": [],
+      "akron": {
+        "name": "Akron",
+        "roof": "never",
+        "sqft": 21500,
+        "state": "OH",
+        "wiring": "never",
+        "storeys": 1,
+        "contents": 1600000,
+        "plumbing": "never",
+        "buildings": 3000000,
+        "yearBuilt": 1991,
+        "sprinklers": true,
+        "businessIncome": 500000
+      },
+      "steps": [
+        "[Reader] Read all 5 documents and filled in 37 details.",
+        "[Source check] Checked 37 details against the papers. Each one is really there.",
+        "[Second reader, a different AI] Read the insured value separately, without seeing the first answer. Same result: $18.4m on the form, $18.4m on the locations sheet.",
+        "[Duplicate check] Looked in the policy system. This business is not there yet.",
+        "[Authority limits] This goes to: Senior underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] Added up 3 locations: $18.4m.",
+        "[Investigator] Checked the policy system again. This business is not there.",
+        "[Investigator] Checked these facts against the guide: ready to decide.",
+        "[Investigator] Found nothing else in doubt."
+      ],
+      "investigation": {
+        "gap": null,
+        "steps": 4,
+        "summary": "The insured value totals agree and the rules pass.",
+        "rejected": [],
+        "unresolved": [],
+        "broker_question": null
+      },
+      "models": [
+        "Reader: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on Groq",
+        "Investigator: gemini-3.5-flash-lite"
+      ]
+    }
+  ]
+}

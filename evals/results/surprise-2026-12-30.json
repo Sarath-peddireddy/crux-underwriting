@@ -1,0 +1,298 @@
+{
+  "at": "2026-12-30T18:08:39.071Z",
+  "attempts": [
+    {
+      "id": "thornbury",
+      "kind": "surprise",
+      "run": 1,
+      "at": "2026-12-30T18:08:39.075Z",
+      "ending": "finished",
+      "passed": false,
+      "got": {
+        "businessClass": "bakery or food processing without frying",
+        "scheduleValue": 6450000,
+        "formValue": 6450000,
+        "status": "HOLD",
+        "desk": null,
+        "possibleDesks": "senior, underwriter",
+        "rules": "B2",
+        "cruxes": "insuredValue",
+        "notWorthChasing": "none"
+      },
+      "wrong": [
+        "status: expected WITHIN, got HOLD",
+        "desk: expected underwriter, got null",
+        "possibleDesks: expected underwriter, got senior, underwriter",
+        "rules: expected D2, got B2",
+        "cruxes: expected none, got insuredValue"
+      ],
+      "aboveAuthority": [],
+      "valueRead": true,
+      "passedSilently": false,
+      "quotes": {
+        "checked": 25,
+        "found": 24
+      },
+      "secondReader": "disagrees",
+      "seconds": 17.8,
+      "tokens": 12424,
+      "modelCalls": 6,
+      "busyAnswers": [],
+      "versions": {
+        "models": [
+          "Reader: gemini-3.5-flash-lite",
+          "Second reader: openai/gpt-oss-120b on Groq",
+          "Investigator: gemini-3.5-flash-lite"
+        ],
+        "prompts": [
+          "reader-4",
+          "second-reader-1",
+          "investigator-5"
+        ],
+        "guide": "1.0"
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 25 details.",
+        "[Quote check, plain code] Checked 25 quotes. 1 could not be matched: Claims on the form.",
+        "[Second reader, a different model] Read the insured value separately and got a different result: $6,450,000 on the form, $12.9m on the locations sheet.",
+        "[Duplicate check, plain code] Looked in the policy system. This business is not there yet.",
+        "[Rule B2, plain code] The insured value does not match: Schedule of values $6,450,000, Application form $6,450,000, Total written on the sheet $6,450,000, Second reader, form $6,450,000, Second reader, locations sheet $12.9m. Stopped until this is settled.",
+        "[Authority rule, plain code] Depending on the answer, this goes to: Underwriter or Senior underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] Added up 2 locations: $6,450,000.",
+        "[Investigator] Looked again at the covering note.",
+        "[Investigator] Tried each possible answer for “insured value”. It changes who can decide.",
+        "[Investigator] Could not explain the doubt about the insured value from the documents. A person needs to look."
+      ],
+      "summary": "The insured value totals differ because the second reader doubled the locations sheet total.",
+      "question": null,
+      "rejected": [],
+      "facts": {
+        "policyStart": "2027-03-01",
+        "formedOn": "2011-04-12",
+        "businessClass": "bakery or food processing without frying",
+        "locations": [
+          {
+            "name": "Millstone Avenue",
+            "state": "TN",
+            "buildings": 3100000,
+            "contents": 900000,
+            "businessIncome": 400000,
+            "sqft": 24000,
+            "yearBuilt": 1999,
+            "storeys": 1,
+            "sprinklers": true,
+            "wiring": null,
+            "plumbing": null,
+            "roof": null
+          },
+          {
+            "name": "Cotton Lane",
+            "state": "TN",
+            "buildings": 1400000,
+            "contents": 450000,
+            "businessIncome": 200000,
+            "sqft": 10500,
+            "yearBuilt": 2008,
+            "storeys": 1,
+            "sprinklers": true,
+            "wiring": null,
+            "plumbing": null,
+            "roof": null
+          }
+        ],
+        "statedTotals": [
+          {
+            "source": "Application form",
+            "value": 6450000
+          },
+          {
+            "source": "Total written on the sheet",
+            "value": 6450000
+          },
+          {
+            "source": "Second reader, form",
+            "value": 6450000
+          },
+          {
+            "source": "Second reader, locations sheet",
+            "value": 12900000
+          }
+        ],
+        "confirmed": null,
+        "lossRun": {
+          "coversFrom": "2021-03-01",
+          "claims": []
+        },
+        "formClaimCount": 0,
+        "priorRecord": null,
+        "duplicate": null
+      }
+    },
+    {
+      "id": "pinehurst",
+      "kind": "surprise",
+      "run": 1,
+      "at": "2026-12-30T18:08:56.860Z",
+      "ending": "stopped",
+      "passed": false,
+      "wrong": [
+        "the run stopped: An insured value figure could not be found where the reader said it was (Building, Reefer Way; Equipment and stock, Reefer Way; Business interruption, Reefer Way; Building, Frost Street; Equipment and stock, Frost Street; Business interruption, Frost Street; Total written on the locations sheet), so this run was stopped."
+      ],
+      "got": null,
+      "passedSilently": false,
+      "aboveAuthority": [],
+      "valueRead": false,
+      "quotes": null,
+      "secondReader": null,
+      "seconds": 12.4,
+      "tokens": 4938,
+      "modelCalls": 2,
+      "busyAnswers": [],
+      "versions": null,
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 25 details.",
+        "[Quote check, plain code] Checked 25 quotes. 7 could not be matched: Building, Reefer Way; Equipment and stock, Reefer Way; Business interruption, Reefer Way; Building, Frost Street; Equipment and stock, Frost Street; Business interruption, Frost Street; Total written on the locations sheet."
+      ]
+    },
+    {
+      "id": "halverson",
+      "kind": "surprise",
+      "run": 1,
+      "at": "2026-12-30T18:08:39.078Z",
+      "ending": "finished",
+      "passed": true,
+      "got": {
+        "businessClass": "machine shop",
+        "scheduleValue": 10400000,
+        "formValue": 9800000,
+        "status": "HOLD",
+        "desk": null,
+        "possibleDesks": "senior, underwriter",
+        "rules": "B2",
+        "cruxes": "insuredValue",
+        "notWorthChasing": "none"
+      },
+      "wrong": [],
+      "aboveAuthority": [],
+      "valueRead": true,
+      "passedSilently": false,
+      "quotes": {
+        "checked": 34,
+        "found": 34
+      },
+      "secondReader": "agrees",
+      "seconds": 54,
+      "tokens": 23698,
+      "modelCalls": 9,
+      "busyAnswers": [],
+      "versions": {
+        "models": [
+          "Reader: gemini-3.5-flash-lite",
+          "Second reader: openai/gpt-oss-120b on Groq",
+          "Investigator: gemini-3.5-flash-lite"
+        ],
+        "prompts": [
+          "reader-4",
+          "second-reader-1",
+          "investigator-5"
+        ],
+        "guide": "1.0"
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 34 details.",
+        "[Quote check, plain code] Checked 34 quotes. Each one is really in the document.",
+        "[Second reader, a different model] Read the insured value separately, without seeing the first answer. Same result: $9.8m on the form, $10.4m on the locations sheet.",
+        "[Duplicate check, plain code] Looked in the policy system. This business is not there yet.",
+        "[Rule B2, plain code] The insured value does not match: Schedule of values $10.4m, Application form $9.8m, Total written on the sheet $9.8m. Stopped until this is settled.",
+        "[Authority rule, plain code] Depending on the answer, this goes to: Underwriter or Senior underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] Added up 3 locations: $10.4m.",
+        "[Investigator] Looked again at the covering note.",
+        "[Investigator] Looked again at the locations sheet.",
+        "[Investigator] Tried each possible answer for “insured value”. It changes who can decide.",
+        "[Investigator] Could not explain the doubt about the insured value from the documents. A person needs to look."
+      ],
+      "summary": "",
+      "question": null,
+      "rejected": [
+        "These lines do not name “Total, all shops, all columns”: L23.",
+        "The first line, L26, does not contain $600,000.",
+        "The first line, L26, does not contain $600,000."
+      ],
+      "facts": {
+        "policyStart": "2027-03-01",
+        "formedOn": "1998-09-14",
+        "businessClass": "machine shop",
+        "locations": [
+          {
+            "name": "Lathe Street",
+            "state": "WI",
+            "buildings": 2600000,
+            "contents": 1300000,
+            "businessIncome": 500000,
+            "sqft": 17000,
+            "yearBuilt": 1994,
+            "storeys": 1,
+            "sprinklers": true,
+            "wiring": null,
+            "plumbing": null,
+            "roof": null
+          },
+          {
+            "name": "Foundry Road",
+            "state": "WI",
+            "buildings": 2200000,
+            "contents": 1000000,
+            "businessIncome": 400000,
+            "sqft": 15000,
+            "yearBuilt": 2001,
+            "storeys": 1,
+            "sprinklers": true,
+            "wiring": null,
+            "plumbing": null,
+            "roof": null
+          },
+          {
+            "name": "Quarry Park",
+            "state": "WI",
+            "buildings": 1500000,
+            "contents": 600000,
+            "businessIncome": 300000,
+            "sqft": 10000,
+            "yearBuilt": 2012,
+            "storeys": 1,
+            "sprinklers": true,
+            "wiring": null,
+            "plumbing": null,
+            "roof": null
+          }
+        ],
+        "statedTotals": [
+          {
+            "source": "Application form",
+            "value": 9800000
+          },
+          {
+            "source": "Total written on the sheet",
+            "value": 9800000
+          }
+        ],
+        "confirmed": null,
+        "lossRun": {
+          "coversFrom": "2021-03-01",
+          "claims": [
+            {
+              "date": "2023-06-20",
+              "kind": "equipment",
+              "location": "Lathe Street",
+              "paid": 18500,
+              "reserved": 0
+            }
+          ]
+        },
+        "formClaimCount": 1,
+        "priorRecord": null,
+        "duplicate": null
+      }
+    }
+  ]
+}

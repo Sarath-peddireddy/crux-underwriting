@@ -1,0 +1,41 @@
+{
+  "name": "crux",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "docs:make": "node scripts/make-documents.ts",
+    "docs:check": "node scripts/check-totals.ts",
+    "db:setup": "node --env-file=.env.local scripts/db-setup.ts",
+    "try:kessler": "node evals/run-kessler.ts",
+    "try:files": "node --env-file=.env.local evals/run-files.ts",
+    "eval": "node --env-file=.env.local evals/run-direct.ts",
+    "run:save": "node --env-file=.env.local scripts/save-run.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
+    "@neondatabase/serverless": "^1.2.2",
+    "exceljs": "^4.4.0",
+    "next": "^16.5.3",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "unpdf": "^3.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

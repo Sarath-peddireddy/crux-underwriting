@@ -1,0 +1,997 @@
+{
+  "at": "2026-12-30T16:58:06.402Z",
+  "where": "laptop",
+  "results": [
+    {
+      "number": 1,
+      "passed": true,
+      "seconds": 34.4,
+      "ending": "finished",
+      "runId": "ffb22ebc-6799-4af2-8b4f-b8dc9aa55c7b",
+      "checks": {
+        "the run finished": true,
+        "found $9.6m on the form": true,
+        "added the locations up to $10.7m": true,
+        "matched the gap to the new CNC line": true,
+        "stopped, waiting for a person": true,
+        "refused a quote before the value was confirmed": true,
+        "refused the lower value without a reason": true
+      },
+      "steps": [
+        {
+          "after": 21,
+          "who": "Reader",
+          "text": "Read all 4 documents and filled in 35 details.",
+          "time": {
+            "total": 16.9,
+            "model": 12,
+            "waiting": 4.8,
+            "retries": [
+              "503"
+            ]
+          }
+        },
+        {
+          "after": 23.4,
+          "who": "Quote check, plain code",
+          "text": "Checked 35 quotes. Each one is really in the document.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 23.7,
+          "who": "Second reader, a different model",
+          "text": "Read the insured value separately, without seeing the first answer. Same result: $9.6m on the form, $10.7m on the locations sheet.",
+          "time": {
+            "total": 20.6,
+            "model": 1.8,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 24.4,
+          "who": "Duplicate check, plain code",
+          "text": "Looked in the policy system. This business is not there yet.",
+          "time": {
+            "total": 0.3,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 25.3,
+          "who": "Rule B2, plain code",
+          "text": "The insured value does not match: Schedule of values $10.7m, Application form $9.6m, Total written on the sheet $10.7m. Stopped until this is settled.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 26.3,
+          "who": "Authority rule, plain code",
+          "text": "Depending on the answer, this goes to: Underwriter or Senior underwriter. An underwriter’s limit is $10m.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 28.4,
+          "who": "Investigator",
+          "text": "Added up 3 locations: $10.7m.",
+          "time": {
+            "total": 1.1,
+            "model": 1.1,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 29.5,
+          "who": "Investigator",
+          "text": "Looked again at the covering note.",
+          "time": {
+            "total": 0.8,
+            "model": 0.8,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 31.1,
+          "who": "Investigator",
+          "text": "Looked again at the locations sheet.",
+          "time": {
+            "total": 1.2,
+            "model": 1.2,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 33.3,
+          "who": "Investigator",
+          "text": "Matched the $1.1m gap to “New CNC line” at Turnbull Lane, in the locations sheet.",
+          "time": {
+            "total": 1.9,
+            "model": 1.9,
+            "waiting": 0,
+            "retries": []
+          }
+        }
+      ],
+      "explain": "The application form shows $9.6m, while the schedule of values and sheet total are $10.7m. The difference is explained by a new CNC line added at Turnbull Lane. At $10.7m, the file is over an underwriter’s $10m limit.",
+      "brokerDraft": "Could you please confirm if the insured value should be $10.7m to include the new CNC line at Turnbull Lane, as stated in the schedule and covering note, rather than the $9.6m on the application form?",
+      "evidence": [
+        {
+          "title": "Application form",
+          "lines": [
+            {
+              "text": [
+                "USD 9.6 million"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Form, page 1",
+            "href": "/api/documents/kessler/application-form.pdf#page=1"
+          }
+        },
+        {
+          "title": "Locations sheet, Turnbull Lane",
+          "lines": [
+            {
+              "text": [
+                "Building"
+              ],
+              "amount": "$700,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Contents"
+              ],
+              "amount": "$300,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Business income"
+              ],
+              "amount": "$100,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "New CNC line"
+              ],
+              "amount": "$1,100,000",
+              "marked": true
+            }
+          ],
+          "source": {
+            "label": "Locations sheet, row 8",
+            "href": "/files/kessler/sheet/schedule-of-values.xlsx?row=8#row-8"
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "seconds": 57,
+      "ending": "finished",
+      "runId": "312b0c2a-39a0-43bf-9e65-dd294b0c5aa0",
+      "checks": {
+        "the run finished": true,
+        "found $9.6m on the form": true,
+        "added the locations up to $10.7m": true,
+        "matched the gap to the new CNC line": true,
+        "stopped, waiting for a person": true,
+        "refused a quote before the value was confirmed": true,
+        "refused the lower value without a reason": true
+      },
+      "steps": [
+        {
+          "after": 14.9,
+          "who": "Reader",
+          "text": "Read all 4 documents and filled in 35 details.",
+          "time": {
+            "total": 10.3,
+            "model": 10.3,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 15.8,
+          "who": "Quote check, plain code",
+          "text": "Checked 35 quotes. Each one is really in the document.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 16.1,
+          "who": "Second reader, a different model",
+          "text": "Read the insured value separately, without seeing the first answer. Same result: $9.6m on the form, $10.7m on the locations sheet.",
+          "time": {
+            "total": 12.8,
+            "model": 2.2,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 18.7,
+          "who": "Duplicate check, plain code",
+          "text": "Looked in the policy system. This business is not there yet.",
+          "time": {
+            "total": 0.4,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 19.4,
+          "who": "Rule B2, plain code",
+          "text": "The insured value does not match: Schedule of values $10.7m, Application form $9.6m, Total written on the sheet $10.7m. Stopped until this is settled.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 20.1,
+          "who": "Authority rule, plain code",
+          "text": "Depending on the answer, this goes to: Underwriter or Senior underwriter. An underwriter’s limit is $10m.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 25.1,
+          "who": "Investigator",
+          "text": "Checked the policy system again. This business is not there.",
+          "time": {
+            "total": 3.2,
+            "model": 3.2,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 27.2,
+          "who": "Investigator",
+          "text": "Added up 3 locations: $10.7m.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 29.1,
+          "who": "Investigator",
+          "text": "Looked again at the covering note.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 54.8,
+          "who": "Investigator",
+          "text": "Matched the $1.1m gap to “New CNC line” at Turnbull Lane, in the locations sheet and the covering note.",
+          "time": {
+            "total": 24.8,
+            "model": 12,
+            "waiting": 12.7,
+            "retries": [
+              "no answer"
+            ]
+          }
+        }
+      ],
+      "explain": "The schedule of values includes a new CNC line at Turnbull Lane that accounts for the difference with the application form. At $10.7m, the file is over an underwriter’s $10m limit.",
+      "brokerDraft": "Could you please clarify if the New CNC line at Turnbull Lane is included in the application form's insured value, as the schedule of values includes it?",
+      "evidence": [
+        {
+          "title": "Application form",
+          "lines": [
+            {
+              "text": [
+                "USD 9.6 million"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Form, page 1",
+            "href": "/api/documents/kessler/application-form.pdf#page=1"
+          }
+        },
+        {
+          "title": "Locations sheet, Turnbull Lane",
+          "lines": [
+            {
+              "text": [
+                "Building"
+              ],
+              "amount": "$700,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Contents"
+              ],
+              "amount": "$300,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Business income"
+              ],
+              "amount": "$100,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "New CNC line"
+              ],
+              "amount": "$1,100,000",
+              "marked": true
+            }
+          ],
+          "source": {
+            "label": "Locations sheet, row 8",
+            "href": "/files/kessler/sheet/schedule-of-values.xlsx?row=8#row-8"
+          }
+        },
+        {
+          "title": "Covering note",
+          "lines": [
+            {
+              "text": [
+                "“It has been a good year for them. A ",
+                {
+                  "mark": "new CNC line"
+                },
+                " went in at Turnbull Lane in October and is already running”"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Covering note, page 1",
+            "href": "/api/documents/kessler/covering-note.pdf#page=1"
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "seconds": 29.7,
+      "ending": "finished",
+      "runId": "8869d5da-1d44-4ac3-a136-f43eb299e766",
+      "checks": {
+        "the run finished": true,
+        "found $9.6m on the form": true,
+        "added the locations up to $10.7m": true,
+        "matched the gap to the new CNC line": true,
+        "stopped, waiting for a person": true,
+        "refused a quote before the value was confirmed": true,
+        "refused the lower value without a reason": true
+      },
+      "steps": [
+        {
+          "after": 14.9,
+          "who": "Reader",
+          "text": "Read all 4 documents and filled in 35 details.",
+          "time": {
+            "total": 11.5,
+            "model": 11.5,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 16.1,
+          "who": "Quote check, plain code",
+          "text": "Checked 35 quotes. Each one is really in the document.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 16.5,
+          "who": "Second reader, a different model",
+          "text": "Read the insured value separately, without seeing the first answer. Same result: $9.6m on the form, $10.7m on the locations sheet.",
+          "time": {
+            "total": 13.7,
+            "model": 2.3,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 17.3,
+          "who": "Duplicate check, plain code",
+          "text": "Looked in the policy system. This business is not there yet.",
+          "time": {
+            "total": 0.4,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 17.6,
+          "who": "Rule B2, plain code",
+          "text": "The insured value does not match: Schedule of values $10.7m, Application form $9.6m, Total written on the sheet $10.7m. Stopped until this is settled.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 17.9,
+          "who": "Authority rule, plain code",
+          "text": "Depending on the answer, this goes to: Underwriter or Senior underwriter. An underwriter’s limit is $10m.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 22.1,
+          "who": "Investigator",
+          "text": "Checked the policy system again. This business is not there.",
+          "time": {
+            "total": 3.6,
+            "model": 3.6,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 23.7,
+          "who": "Investigator",
+          "text": "Added up 3 locations: $10.7m.",
+          "time": {
+            "total": 1.3,
+            "model": 1.3,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 26.3,
+          "who": "Investigator",
+          "text": "Looked again at the covering note.",
+          "time": {
+            "total": 2.4,
+            "model": 2.4,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 28.5,
+          "who": "Investigator",
+          "text": "Matched the $1.1m gap to “New CNC line” at Turnbull Lane, in the locations sheet and the covering note.",
+          "time": {
+            "total": 1.8,
+            "model": 1.8,
+            "waiting": 0,
+            "retries": []
+          }
+        }
+      ],
+      "explain": "The insured value totals differ by $1,100,000 between the application form and the schedule of values, which is accounted for by the new CNC line at Turnbull Lane mentioned in the covering note. At $10.7m, the file is over an underwriter’s $10m limit.",
+      "brokerDraft": "Could you please clarify if the insured value should be $10,700,000 to include the new CNC line at Turnbull Lane, as stated in the schedule and covering note, rather than the $9,600,000 on the application form?",
+      "evidence": [
+        {
+          "title": "Application form",
+          "lines": [
+            {
+              "text": [
+                "USD 9.6 million"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Form, page 1",
+            "href": "/api/documents/kessler/application-form.pdf#page=1"
+          }
+        },
+        {
+          "title": "Locations sheet, Turnbull Lane",
+          "lines": [
+            {
+              "text": [
+                "Building"
+              ],
+              "amount": "$700,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Contents"
+              ],
+              "amount": "$300,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Business income"
+              ],
+              "amount": "$100,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "New CNC line"
+              ],
+              "amount": "$1,100,000",
+              "marked": true
+            }
+          ],
+          "source": {
+            "label": "Locations sheet, row 8",
+            "href": "/files/kessler/sheet/schedule-of-values.xlsx?row=8#row-8"
+          }
+        },
+        {
+          "title": "Covering note",
+          "lines": [
+            {
+              "text": [
+                "“It has been a good year for them. A ",
+                {
+                  "mark": "new CNC line"
+                },
+                " went in at Turnbull Lane in October and is already running”"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Covering note, page 1",
+            "href": "/api/documents/kessler/covering-note.pdf#page=1"
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "passed": true,
+      "seconds": 30,
+      "ending": "finished",
+      "runId": "e4557c9c-9a41-4e56-a6eb-deb9945ad46e",
+      "checks": {
+        "the run finished": true,
+        "found $9.6m on the form": true,
+        "added the locations up to $10.7m": true,
+        "matched the gap to the new CNC line": true,
+        "stopped, waiting for a person": true,
+        "refused a quote before the value was confirmed": true,
+        "refused the lower value without a reason": true
+      },
+      "steps": [
+        {
+          "after": 9.6,
+          "who": "Reader",
+          "text": "Read all 4 documents and filled in 35 details.",
+          "time": {
+            "total": 6.3,
+            "model": 6.3,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 11.5,
+          "who": "Quote check, plain code",
+          "text": "Checked 35 quotes. Each one is really in the document.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 11.9,
+          "who": "Second reader, a different model",
+          "text": "Read the insured value separately, without seeing the first answer. Same result: $9.6m on the form, $10.7m on the locations sheet.",
+          "time": {
+            "total": 9.1,
+            "model": 2.2,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 12.4,
+          "who": "Duplicate check, plain code",
+          "text": "Looked in the policy system. This business is not there yet.",
+          "time": {
+            "total": 0.3,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 12.8,
+          "who": "Rule B2, plain code",
+          "text": "The insured value does not match: Schedule of values $10.7m, Application form $9.6m, Total written on the sheet $10.7m. Stopped until this is settled.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 13.1,
+          "who": "Authority rule, plain code",
+          "text": "Depending on the answer, this goes to: Underwriter or Senior underwriter. An underwriter’s limit is $10m.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 14.7,
+          "who": "Investigator",
+          "text": "Checked the policy system again. This business is not there.",
+          "time": {
+            "total": 1.4,
+            "model": 1.4,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 17.1,
+          "who": "Investigator",
+          "text": "Added up 3 locations: $10.7m.",
+          "time": {
+            "total": 2.1,
+            "model": 2,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 23.1,
+          "who": "Investigator",
+          "text": "Looked again at the covering note.",
+          "time": {
+            "total": 4,
+            "model": 4,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 28.8,
+          "who": "Investigator",
+          "text": "Matched the $1.1m gap to “New CNC line” at Turnbull Lane, in the locations sheet and the covering note.",
+          "time": {
+            "total": 4.7,
+            "model": 4.7,
+            "waiting": 0,
+            "retries": []
+          }
+        }
+      ],
+      "explain": "The insured value on the application form ($9,600,000) is lower than the schedule of values ($10,700,000) due to a new CNC line added at Turnbull Lane. At $10.7m, the file is over an underwriter’s $10m limit.",
+      "brokerDraft": "Could you please confirm if the insured value should be $10,700,000 to include the new CNC line at Turnbull Lane, as stated in the schedule of values and covering note, rather than the $9,600,000 shown on the application form?",
+      "evidence": [
+        {
+          "title": "Application form",
+          "lines": [
+            {
+              "text": [
+                "USD 9.6 million"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Form, page 1",
+            "href": "/api/documents/kessler/application-form.pdf#page=1"
+          }
+        },
+        {
+          "title": "Locations sheet, Turnbull Lane",
+          "lines": [
+            {
+              "text": [
+                "Building"
+              ],
+              "amount": "$700,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Contents"
+              ],
+              "amount": "$300,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Business income"
+              ],
+              "amount": "$100,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "New CNC line"
+              ],
+              "amount": "$1,100,000",
+              "marked": true
+            }
+          ],
+          "source": {
+            "label": "Locations sheet, row 8",
+            "href": "/files/kessler/sheet/schedule-of-values.xlsx?row=8#row-8"
+          }
+        },
+        {
+          "title": "Covering note",
+          "lines": [
+            {
+              "text": [
+                "“It has been a good year for them. A ",
+                {
+                  "mark": "new CNC line"
+                },
+                " went in at Turnbull Lane in October and is already running”"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Covering note, page 1",
+            "href": "/api/documents/kessler/covering-note.pdf#page=1"
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "passed": true,
+      "seconds": 25.8,
+      "ending": "finished",
+      "runId": "c8633051-b94c-49eb-8f86-8a27237d959f",
+      "checks": {
+        "the run finished": true,
+        "found $9.6m on the form": true,
+        "added the locations up to $10.7m": true,
+        "matched the gap to the new CNC line": true,
+        "stopped, waiting for a person": true,
+        "refused a quote before the value was confirmed": true,
+        "refused the lower value without a reason": true
+      },
+      "steps": [
+        {
+          "after": 11.2,
+          "who": "Reader",
+          "text": "Read all 4 documents and filled in 35 details.",
+          "time": {
+            "total": 7.8,
+            "model": 7.8,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 12.1,
+          "who": "Quote check, plain code",
+          "text": "Checked 35 quotes. Each one is really in the document.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 12.4,
+          "who": "Second reader, a different model",
+          "text": "Read the insured value separately, without seeing the first answer. Same result: $9.6m on the form, $10.7m on the locations sheet.",
+          "time": {
+            "total": 9.6,
+            "model": 3.1,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 13,
+          "who": "Duplicate check, plain code",
+          "text": "Looked in the policy system. This business is not there yet.",
+          "time": {
+            "total": 0.3,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 13.3,
+          "who": "Rule B2, plain code",
+          "text": "The insured value does not match: Schedule of values $10.7m, Application form $9.6m, Total written on the sheet $10.7m. Stopped until this is settled.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 13.6,
+          "who": "Authority rule, plain code",
+          "text": "Depending on the answer, this goes to: Underwriter or Senior underwriter. An underwriter’s limit is $10m.",
+          "time": {
+            "total": 0,
+            "model": 0,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 14.7,
+          "who": "Investigator",
+          "text": "Checked the policy system again. This business is not there.",
+          "time": {
+            "total": 0.9,
+            "model": 0.9,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 16.5,
+          "who": "Investigator",
+          "text": "Added up 3 locations: $10.7m.",
+          "time": {
+            "total": 1.4,
+            "model": 1.4,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 18.3,
+          "who": "Investigator",
+          "text": "Looked again at the covering note.",
+          "time": {
+            "total": 1.5,
+            "model": 1.5,
+            "waiting": 0,
+            "retries": []
+          }
+        },
+        {
+          "after": 24.7,
+          "who": "Investigator",
+          "text": "Matched the $1.1m gap to “New CNC line” at Turnbull Lane, in the locations sheet and the covering note.",
+          "time": {
+            "total": 5.4,
+            "model": 5.4,
+            "waiting": 0,
+            "retries": []
+          }
+        }
+      ],
+      "explain": "The insured value on the application form is $9.6m, while the schedule of values totals $10.7m. The difference is explained by a new CNC line added at Turnbull Lane. At $10.7m, the file is over an underwriter’s $10m limit.",
+      "brokerDraft": "Could you please confirm if the New CNC line at Turnbull Lane is included in the insured values, and clarify the discrepancy between the application form total of $9,600,000 and the schedule total of $10,700,000?",
+      "evidence": [
+        {
+          "title": "Application form",
+          "lines": [
+            {
+              "text": [
+                "USD 9.6 million"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Form, page 1",
+            "href": "/api/documents/kessler/application-form.pdf#page=1"
+          }
+        },
+        {
+          "title": "Locations sheet, Turnbull Lane",
+          "lines": [
+            {
+              "text": [
+                "Building"
+              ],
+              "amount": "$700,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Contents"
+              ],
+              "amount": "$300,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "Business income"
+              ],
+              "amount": "$100,000",
+              "marked": false
+            },
+            {
+              "text": [
+                "New CNC line"
+              ],
+              "amount": "$1,100,000",
+              "marked": true
+            }
+          ],
+          "source": {
+            "label": "Locations sheet, row 8",
+            "href": "/files/kessler/sheet/schedule-of-values.xlsx?row=8#row-8"
+          }
+        },
+        {
+          "title": "Covering note",
+          "lines": [
+            {
+              "text": [
+                "“It has been a good year for them. A ",
+                {
+                  "mark": "new CNC line"
+                },
+                " went in at Turnbull Lane in October and is already running”"
+              ]
+            }
+          ],
+          "source": {
+            "label": "Covering note, page 1",
+            "href": "/api/documents/kessler/covering-note.pdf#page=1"
+          }
+        }
+      ]
+    }
+  ]
+}

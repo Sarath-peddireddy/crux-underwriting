@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assistant check, Kessler</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+a{color:#063B28;text-underline-offset:3px}a:hover{color:#1F2022}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #063B28;outline-offset:2px}
+.f{border-collapse:separate;border-spacing:0;overflow:clip}
+.f tbody tr:last-child th,.f tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="background: #FAFAF9; color: #1F2022; font-family: Figtree, Inter, sans-serif; font-size: 16px; line-height: 24px; min-height: 100vh">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E1DE; padding: 12px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px">
+    <div style="display: flex; align-items: center; gap: 12px; font-size: 18px">
+      <span style="width: 34px; height: 34px; border-radius: 5px; background: #063B28; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500">TC</span>
+      <span>Tarnfield</span>
+    </div>
+    <nav style="display: flex; gap: 28px">
+      <a href="Inbox.dc.html" style="text-decoration: none; padding: 10px 0">Inbox</a>
+      <a href="Record.dc.html" style="text-decoration: none; color: #6B675F; padding: 10px 0">Records</a>
+    </nav>
+  </div>
+  <label style="display: flex; align-items: center; gap: 10px; color: #6B675F">Working as
+    <select style="font-family: inherit; font-size: 16px; color: #1F2022; background: #FFFFFF; border: 1px solid #CFCCC7; border-radius: 4px; padding: 10px 12px; min-height: 44px">
+      <option>Underwriting assistant</option>
+      <option>Underwriter, up to $10m</option>
+      <option>Senior underwriter, up to $50m</option>
+      <option>Chief Underwriting Officer</option>
+      <option>Compliance, read only</option>
+    </select>
+  </label>
+</header>
+
+<main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px 48px 64px">
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; padding-bottom: 28px">
+    <div>
+      <h1 style="margin: 0; font-size: 36px; line-height: 42px; letter-spacing: -0.02em; font-weight: 400">Kessler Machine Shop</h1>
+      <div style="color: #6B675F; font-size: 17px; margin-top: 4px">Machine shop, 3 locations in Michigan. Sent by Orchard Risk, today at 9:12.</div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 36px; align-items: center">
+      <div><div style="font-size: 15px; line-height: 20px; color: #6B675F">First reply</div><div>Not sent yet</div></div>
+      <div><div style="font-size: 15px; line-height: 20px; color: #6B675F">Ready to decide</div><div>{{ readyText }}</div></div>
+      <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: #F7E4DE; color: #B3310F; border-radius: 4px; padding: 9px 13px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #B3310F"></span>Stopped</div>
+      </sc-if>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: #DDEFE3; border-radius: 4px; padding: 9px 13px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #063B28"></span>Ready to decide</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 32px">
+        <h2 style="margin: 0; font-size: 30px; line-height: 38px; letter-spacing: -0.018em; font-weight: 400; max-width: 760px">The form leaves out a $1.1m machine, and that puts the file over an underwriter’s limit.</h2>
+
+        <div style="position: relative; margin-top: 32px; padding-top: 38px">
+          <div style="position: absolute; top: 0; left: 0; width: 83.33%; box-sizing: border-box; padding-right: 12px; text-align: right; font-size: 15px; line-height: 20px; color: #6B675F">An underwriter can quote up to $10m</div>
+          <div style="position: absolute; top: 0; left: 83.33%; box-sizing: border-box; padding-left: 12px; font-size: 15px; line-height: 20px">Senior only</div>
+
+          <div style="font-size: 16px; margin-bottom: 8px">Application form</div>
+          <div style="width: 80%; height: 60px; background: #063B28; color: #FFFFFF; display: flex; align-items: center; box-sizing: border-box; padding: 0 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 20px; border-radius: 3px">$9.6m</div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 26px 0 8px"><span>Locations sheet, added up</span><span style="font-size: 18px">$10.7m</span></div>
+          <div style="display: flex; width: 89.17%; height: 60px; color: #FFFFFF; font-size: 19px">
+            <div style="width: 45.79%; flex: none; box-sizing: border-box; background: #063B28; display: flex; align-items: center; padding: 0 0 0 16px; border-right: 2px solid #FFFFFF; border-radius: 3px 0 0 3px">$4.9m</div>
+            <div style="width: 33.64%; flex: none; box-sizing: border-box; background: #063B28; display: flex; align-items: center; padding: 0 0 0 16px; border-right: 2px solid #FFFFFF">$3.6m</div>
+            <div style="width: 10.28%; flex: none; box-sizing: border-box; background: #063B28; display: flex; align-items: center; justify-content: center; border-right: 2px solid #FFFFFF">$1.1m</div>
+            <div style="width: 10.29%; flex: none; box-sizing: border-box; background: #FFDF6B; color: #1F2022; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 18px; letter-spacing: -0.02em; border-radius: 0 3px 3px 0">1.1m</div>
+          </div>
+          <div style="display: flex; width: 89.17%; font-size: 15px; line-height: 20px; color: #6B675F; margin-top: 8px">
+            <div style="width: 45.79%; flex: none">Location 1</div>
+            <div style="width: 33.64%; flex: none">Location 2</div>
+            <div style="width: 20.57%; flex: none">Location 3, with the <span style="color: #1F2022">new CNC line</span></div>
+          </div>
+          <div style="position: absolute; left: 83.33%; top: 0; bottom: 48px; width: 0; border-left: 2px dashed #B3310F" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between">
+          <div style="font-size: 17px">Application form</div>
+          <div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 23px; flex: 1">Total insured value,<br>all locations: $9.6m</div>
+          <a href="#form" style="font-size: 15px; padding: 6px 0">Open page 2</a>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between">
+          <div style="font-size: 17px">Locations sheet, location 3</div>
+          <div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 23px; flex: 1">
+            <div style="display: flex; justify-content: space-between; gap: 8px"><span>Building</span><span>700,000</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 8px"><span>Contents</span><span>300,000</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 8px; background: #FFDF6B; margin: 0 -6px; padding: 0 6px"><span>CNC line, new</span><span>1,100,000</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 8px"><span>Income</span><span>100,000</span></div>
+          </div>
+          <a href="#sheet" style="font-size: 15px; padding: 6px 0">Open row 6</a>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between">
+          <div style="font-size: 17px">Covering note</div>
+          <div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 23px; flex: 1">“They put in <span style="background: #FFDF6B; padding: 1px 3px">a new CNC line</span> at the third site in October.”</div>
+          <a href="#note" style="font-size: 15px; padding: 6px 0">Open the note</a>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 24px 32px 12px">
+        <h2 style="margin: 0 0 10px; font-size: 22px; line-height: 28px; letter-spacing: -0.01em; font-weight: 400">Everything else is filled in</h2>
+        <div style="overflow-x: auto">
+        <table class="f" style="width: 100%; min-width: 560px; font-size: 16px; line-height: 22px; text-align: left">
+          <tbody>
+            <tr><th scope="row" style="width: 26%; font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Business</th><td style="width: 46%; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">Machine shop</td><td style="width: 28%; padding: 12px 0; border-bottom: 1px solid #E3E1DE; font-size: 15px"><a href="#s1">Form, page 1</a></td></tr>
+            <tr><th scope="row" style="font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Years in business</th><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">31</td><td style="padding: 12px 0; border-bottom: 1px solid #E3E1DE; font-size: 15px"><a href="#s2">Form, page 1</a></td></tr>
+            <tr><th scope="row" style="font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Year built</th><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">1988, 1994, 2003</td><td style="padding: 12px 0; border-bottom: 1px solid #E3E1DE; font-size: 15px"><a href="#s3">Locations sheet, rows 4 to 6</a></td></tr>
+            <tr><th scope="row" style="font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Sprinklers</th><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">Yes, all 3</td><td style="padding: 12px 0; border-bottom: 1px solid #E3E1DE; font-size: 15px"><a href="#s4">Locations sheet, rows 4 to 6</a></td></tr>
+            <tr><th scope="row" style="font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Claims, last 5 years</th><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">1, equipment, $12,000</td><td style="padding: 12px 0; border-bottom: 1px solid #E3E1DE; font-size: 15px"><a href="#s5">Claims history, page 1</a></td></tr>
+            <tr><th scope="row" style="font-weight: 400; color: #6B675F; padding: 12px 12px 12px 0; border-bottom: 1px solid #E3E1DE">Cover starts</th><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; padding: 12px; border-bottom: 1px solid #E3E1DE">March 1, 2027</td><td style="padding: 12px 0; border-bottom: 1px solid #E3E1DE; font-size: 15px"><a href="#s6">Covering note</a></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+
+    <aside style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+      <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+      <section style="background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 8px; padding: 28px">
+        <h2 style="margin: 0; font-size: 26px; line-height: 32px; letter-spacing: -0.015em; font-weight: 400">Which value is right?</h2>
+        <div style="display: flex; flex-direction: column; margin-top: 16px">
+          <label style="display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid #E3E1DE; cursor: pointer">
+            <input type="radio" name="value" checked="{{ isSheet }}" onChange="{{ pickSheet }}" style="width: 20px; height: 20px; margin: 4px 0 0; accent-color: #063B28; flex: none">
+            <span><span style="display: block; font-size: 22px; line-height: 28px">$10.7m</span><span style="display: block; color: #6B675F">All 3 locations, with the CNC line. A senior underwriter decides.</span></span>
+          </label>
+          <label style="display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid #E3E1DE; cursor: pointer">
+            <input type="radio" name="value" checked="{{ isForm }}" onChange="{{ pickForm }}" style="width: 20px; height: 20px; margin: 4px 0 0; accent-color: #063B28; flex: none">
+            <span><span style="display: block; font-size: 22px; line-height: 28px">$9.6m</span><span style="display: block; color: #6B675F">The form is right and the CNC line should not be covered.</span></span>
+          </label>
+        </div>
+        <sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+          <div style="background: #F1F0EE; border-radius: 6px; padding: 16px; margin: 4px 0 16px">
+            <label for="why" style="display: block">Why is the lower value right?</label>
+            <textarea id="why" rows="3" value="{{ reason }}" onChange="{{ setReason }}" style="width: 100%; box-sizing: border-box; font-family: inherit; font-size: 16px; line-height: 22px; border: 1px solid #A8A298; border-radius: 4px; padding: 10px; margin-top: 8px; resize: vertical; background: #FFFFFF; color: #1F2022"></textarea>
+            <div style="font-size: 15px; line-height: 22px; color: #4A4744; margin-top: 8px">The file still goes to a senior underwriter. Only a corrected form from the broker can change that.</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noPick }}" hint-placeholder-val="{{ true }}">
+          <button disabled style="width: 100%; font-family: inherit; font-size: 17px; line-height: 22px; background: #F1F0EE; color: #6B675F; border: 1px solid #F1F0EE; border-radius: 4px; padding: 15px 18px">Choose a value to confirm</button>
+        </sc-if>
+        <sc-if value="{{ canConfirm }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ confirm }}" style="width: 100%; font-family: inherit; font-size: 17px; line-height: 22px; background: #063B28; color: #FFFFFF; border: 1px solid #063B28; border-radius: 4px; padding: 15px 18px; cursor: pointer">Confirm {{ value }} and create record</button>
+        </sc-if>
+        <sc-if value="{{ needsReason }}" hint-placeholder-val="{{ false }}">
+          <button disabled style="width: 100%; font-family: inherit; font-size: 17px; line-height: 22px; background: #F1F0EE; color: #6B675F; border: 1px solid #F1F0EE; border-radius: 4px; padding: 15px 18px">Add a reason to confirm {{ value }}</button>
+        </sc-if>
+        <div style="font-size: 15px; line-height: 22px; color: #6B675F; margin-top: 12px">This creates the record in the policy system. After that, changes are made there by a person.</div>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+      <section style="background: #DDEFE3; border-radius: 8px; padding: 28px">
+        <h2 style="margin: 0; font-size: 26px; line-height: 32px; letter-spacing: -0.015em; font-weight: 400">You confirmed {{ value }}</h2>
+        <p style="margin: 10px 0 20px">The policy record is created. This file now waits for a senior underwriter to quote, decline or refer.</p>
+        <button onClick="{{ reset }}" style="font-family: inherit; font-size: 16px; line-height: 20px; background: #FFFFFF; color: #1F2022; border: 1px solid #063B28; border-radius: 4px; padding: 13px 18px; cursor: pointer">See the check again</button>
+      </section>
+      </sc-if>
+
+      <section style="border: 1px solid #E3E1DE; border-radius: 8px; padding: 24px 28px">
+        <h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 400">Ask the broker to correct the form</h2>
+        <p style="margin: 8px 0 0; color: #6B675F">You don’t have to wait for this.</p>
+        <sc-if value="{{ draftOpen }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 14px 0 0; background: #FFFFFF; border: 1px solid #E3E1DE; border-radius: 6px; padding: 16px">Hello, thank you for sending Kessler Machine Shop. The form gives a total insured value of $9.6m, but the locations add up to $10.7m. The difference matches the new CNC line at location 3. Could you send a corrected form, or tell us if the CNC line should not be covered?</p>
+        </sc-if>
+        <button onClick="{{ toggleDraft }}" style="margin-top: 16px; font-family: inherit; font-size: 16px; line-height: 20px; background: #FFFFFF; color: #1F2022; border: 1px solid #CFCCC7; border-radius: 4px; padding: 13px 18px; cursor: pointer">{{ draftLabel }}</button>
+      </section>
+
+      <section style="padding: 4px 28px">
+        <h2 style="margin: 0 0 12px; font-size: 20px; line-height: 26px; font-weight: 400">How this was checked</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #4A4744">
+          <li>Read all 4 documents and filled in the details.</li>
+          <li>A second model read only the insured value, without seeing the first answer. It found the same two figures.</li>
+          <li>Matched the $1.1m gap to the CNC line in the sheet and the note.</li>
+          <li>Looked in the policy system. Kessler is not there yet.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <div style="margin-top: 40px; font-size: 15px; color: #6B675F">Kessler, Orchard Risk and all figures are sample data.</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1430}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pick: null, reason: '', done: false, draft: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const isForm = s.pick === 'form';
+    const okReason = s.reason.trim().length > 3;
+    return {
+      isSheet: s.pick === 'sheet',
+      isForm: isForm,
+      reason: s.reason,
+      value: isForm ? '$9.6m' : '$10.7m',
+      open: !s.done,
+      done: s.done,
+      canConfirm: s.pick === 'sheet' || (isForm && okReason),
+      noPick: s.pick === null,
+      needsReason: isForm && !okReason,
+      readyText: s.done ? 'Yes, waiting for a senior' : 'No, waiting on us',
+      draftOpen: s.draft,
+      draftLabel: s.draft ? 'Hide the message' : 'See the message',
+      pickSheet: () => this.setState({ pick: 'sheet' }),
+      pickForm: () => this.setState({ pick: 'form' }),
+      setReason: (e) => this.setState({ reason: e.target.value }),
+      confirm: () => this.setState({ done: true }),
+      reset: () => this.setState({ done: false }),
+      toggleDraft: () => this.setState({ draft: !s.draft })
+    };
+  }
+}
+</script>
+</body>
+</html>

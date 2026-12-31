@@ -1,0 +1,688 @@
+{
+  "at": "2026-12-30T17:32:06.220Z",
+  "where": "laptop",
+  "results": [
+    {
+      "id": "lakefront",
+      "passed": true,
+      "seconds": 25.3,
+      "runId": "c0e04299-ee91-44a1-a098-e3f6d863d059",
+      "wrong": [],
+      "got": {
+        "businessClass": "self storage",
+        "scheduleValue": 7600000,
+        "formValue": 7600000,
+        "status": "WITHIN",
+        "desk": "underwriter",
+        "possibleDesks": "underwriter",
+        "rules": "D2",
+        "cruxes": "none",
+        "notWorthChasing": "none"
+      },
+      "want": {
+        "businessClass": "self storage",
+        "scheduleValue": 7600000,
+        "formValue": 7600000,
+        "status": "WITHIN",
+        "desk": "underwriter",
+        "possibleDesks": [
+          "underwriter"
+        ],
+        "rules": [
+          "D2"
+        ],
+        "cruxes": [],
+        "notWorthChasing": [],
+        "askBrokerFor": [],
+        "then": []
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 25 details.",
+        "[Quote check, plain code] Checked 25 quotes. Each one is really in the document.",
+        "[Second reader, a different model] Read the insured value separately, without seeing the first answer. Same result: $7.6m on the form, $7.6m on the locations sheet.",
+        "[Duplicate check, plain code] Looked in the policy system. This business is not there yet.",
+        "[Authority rule, plain code] This goes to: Underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] Added up 2 locations: $7.6m.",
+        "[Investigator] Ran the rules on these facts: ready to decide.",
+        "[Investigator] Found nothing else in doubt."
+      ],
+      "investigation": {
+        "gap": null,
+        "steps": 3,
+        "summary": "The insured value totals on the application form and schedule of values agree at $7,600,000.",
+        "rejected": [],
+        "unresolved": [],
+        "broker_question": null
+      },
+      "models": [
+        "Reader: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on Groq",
+        "Investigator: gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "id": "delmar",
+      "passed": true,
+      "seconds": 47.2,
+      "runId": "333c0bc0-8273-4495-92d6-f22bb8286b7f",
+      "wrong": [],
+      "got": {
+        "businessClass": "commercial printing",
+        "scheduleValue": 18400000,
+        "formValue": 18400000,
+        "status": "HOLD",
+        "desk": null,
+        "possibleDesks": "cuo, senior",
+        "rules": "B7",
+        "cruxes": "Akron.plumbing, Akron.roof, Akron.wiring, Akron.yearBuilt",
+        "notWorthChasing": "none"
+      },
+      "want": {
+        "businessClass": "commercial printing",
+        "scheduleValue": 18400000,
+        "formValue": 18400000,
+        "status": "HOLD",
+        "desk": null,
+        "possibleDesks": [
+          "senior",
+          "cuo"
+        ],
+        "rules": [
+          "B7"
+        ],
+        "cruxes": [
+          "Akron.yearBuilt",
+          "Akron.plumbing",
+          "Akron.wiring",
+          "Akron.roof"
+        ],
+        "notWorthChasing": [],
+        "askBrokerFor": [
+          "Akron.yearBuilt",
+          "Akron.plumbing",
+          "Akron.wiring",
+          "Akron.roof"
+        ],
+        "then": [
+          {
+            "step": "Akron built 1987",
+            "set": {
+              "location": "Akron",
+              "fields": {
+                "yearBuilt": 1987
+              }
+            },
+            "status": "WITHIN",
+            "desk": "senior",
+            "rules": [
+              "D2"
+            ]
+          },
+          {
+            "step": "Akron built 1986, plumbing not replaced",
+            "set": {
+              "location": "Akron",
+              "fields": {
+                "yearBuilt": 1986,
+                "plumbing": "never"
+              }
+            },
+            "status": "EXCEPTION",
+            "desk": "cuo",
+            "rules": [
+              "B6",
+              "D2",
+              "D3"
+            ]
+          },
+          {
+            "step": "Akron built 1980, plumbing not replaced",
+            "set": {
+              "location": "Akron",
+              "fields": {
+                "yearBuilt": 1980,
+                "plumbing": "never"
+              }
+            },
+            "status": "EXCEPTION",
+            "desk": "cuo",
+            "rules": [
+              "B6",
+              "D2",
+              "D3"
+            ]
+          },
+          {
+            "step": "Akron built 1979, nothing replaced",
+            "set": {
+              "location": "Akron",
+              "fields": {
+                "yearBuilt": 1979,
+                "plumbing": "never",
+                "wiring": "never",
+                "roof": "never"
+              }
+            },
+            "status": "EXCEPTION",
+            "desk": "cuo",
+            "rules": [
+              "B4",
+              "B6",
+              "D2",
+              "D3"
+            ]
+          },
+          {
+            "step": "Akron built 1965, all replaced in 2015",
+            "set": {
+              "location": "Akron",
+              "fields": {
+                "yearBuilt": 1965,
+                "plumbing": 2015,
+                "wiring": 2015,
+                "roof": 2015
+              }
+            },
+            "status": "WITHIN",
+            "desk": "senior",
+            "rules": [
+              "D2"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 33 details.",
+        "[Model switch, plain code] gemini-3.5-flash-lite was busy twice, so gemini-3.1-flash-lite does the rest of this run.",
+        "[Quote check, plain code] Checked 33 quotes. Each one is really in the document.",
+        "[Second reader, a different model] Read the insured value separately, without seeing the first answer. Same result: $18.4m on the form, $18.4m on the locations sheet.",
+        "[Duplicate check, plain code] Looked in the policy system. This business is not there yet.",
+        "[Rule B7, plain code] Year built, Akron: missing, and the answer could change the outcome. Stopped until this is settled.",
+        "[Rule B7, plain code] Plumbing last replaced, Akron: missing, and the answer could change the outcome. Stopped until this is settled.",
+        "[Rule B7, plain code] Wiring last replaced, Akron: missing, and the answer could change the outcome. Stopped until this is settled.",
+        "[Rule B7, plain code] Roof last replaced, Akron: missing, and the answer could change the outcome. Stopped until this is settled.",
+        "[Authority rule, plain code] Depending on the answer, this goes to: Senior underwriter or Chief Underwriting Officer. An underwriter’s limit is $10m.",
+        "[Investigator] Looked again at the application form.",
+        "[Investigator] Looked again at the covering note.",
+        "[Investigator] Looked again at the claims history.",
+        "[Investigator] Added up 3 locations: $18.4m.",
+        "[Investigator] Tried each possible answer for “year built, akron”. It changes who can decide.",
+        "[Investigator] Wrote one question for the broker. Left everything else alone."
+      ],
+      "investigation": {
+        "gap": null,
+        "steps": 6,
+        "summary": "The application and schedule of values totals agree. However, the Akron location is missing the year built and the dates of the last updates for plumbing, wiring, and roof, which are required for underwriting. The loss run confirms the water damage claim mentioned in the application.",
+        "rejected": [],
+        "unresolved": [
+          "Akron.yearBuilt",
+          "Akron.plumbing",
+          "Akron.wiring",
+          "Akron.roof"
+        ],
+        "broker_question": "Could you please provide the year built, and the dates of the last updates for plumbing, wiring, and roof for the Akron location? This information is required to complete our underwriting assessment."
+      },
+      "models": [
+        "Reader: gemini-3.1-flash-lite",
+        "Second reader: openai/gpt-oss-120b on OpenRouter",
+        "Investigator: gemini-3.1-flash-lite"
+      ]
+    },
+    {
+      "id": "ridgeway",
+      "passed": true,
+      "seconds": 29.6,
+      "runId": "9f02d6f6-85db-428a-92bf-d54a252714ad",
+      "wrong": [],
+      "got": {
+        "businessClass": "bakery or food processing without frying",
+        "scheduleValue": 8300000,
+        "formValue": 8300000,
+        "status": "WITHIN",
+        "desk": "underwriter",
+        "possibleDesks": "underwriter",
+        "rules": "D2",
+        "cruxes": "none",
+        "notWorthChasing": "Millrace Drive.yearBuilt"
+      },
+      "want": {
+        "businessClass": "bakery or food processing without frying",
+        "scheduleValue": 8300000,
+        "formValue": 8300000,
+        "status": "WITHIN",
+        "desk": "underwriter",
+        "possibleDesks": [
+          "underwriter"
+        ],
+        "rules": [
+          "D2"
+        ],
+        "cruxes": [],
+        "notWorthChasing": [
+          "Millrace Drive.yearBuilt"
+        ],
+        "askBrokerFor": [],
+        "then": []
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 28 details.",
+        "[Quote check, plain code] Checked 28 quotes. 1 could not be matched: Business.",
+        "[Second reader, a different model] Read the insured value separately, without seeing the first answer. Same result: $8.3m on the form, $8.3m on the locations sheet.",
+        "[Duplicate check, plain code] Looked in the policy system. This business is not there yet.",
+        "[Authority rule, plain code] This goes to: Underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] Added up 2 locations: $8.3m.",
+        "[Investigator] Ran the rules on these facts: ready to decide.",
+        "[Investigator] Something is missing, but no answer would change the outcome. Not chased."
+      ],
+      "investigation": {
+        "gap": null,
+        "steps": 3,
+        "summary": "The insured value totals agree between the application form and the schedule of values at $8,300,000.",
+        "rejected": [],
+        "unresolved": [
+          "Millrace Drive.yearBuilt"
+        ],
+        "broker_question": null
+      },
+      "models": [
+        "Reader: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on Groq",
+        "Investigator: gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "id": "kessler",
+      "passed": true,
+      "seconds": 31.3,
+      "runId": "7229f14c-f058-476b-9c42-5fa3a66d54e7",
+      "wrong": [],
+      "got": {
+        "businessClass": "machine shop",
+        "scheduleValue": 10700000,
+        "formValue": 9600000,
+        "status": "HOLD",
+        "desk": null,
+        "possibleDesks": "senior, underwriter",
+        "rules": "B2",
+        "cruxes": "insuredValue",
+        "notWorthChasing": "none"
+      },
+      "want": {
+        "businessClass": "machine shop",
+        "scheduleValue": 10700000,
+        "formValue": 9600000,
+        "status": "HOLD",
+        "desk": null,
+        "possibleDesks": [
+          "underwriter",
+          "senior"
+        ],
+        "rules": [
+          "B2"
+        ],
+        "cruxes": [
+          "insuredValue"
+        ],
+        "notWorthChasing": [],
+        "askBrokerFor": null,
+        "then": [
+          {
+            "step": "confirm 10.7",
+            "confirm": {
+              "value": 10700000,
+              "reason": ""
+            },
+            "status": "WITHIN",
+            "desk": "senior",
+            "rules": [
+              "D2"
+            ]
+          },
+          {
+            "step": "confirm 9.6 with a reason",
+            "confirm": {
+              "value": 9600000,
+              "reason": "Broker says the CNC line is leased"
+            },
+            "status": "WITHIN",
+            "desk": "senior",
+            "rules": [
+              "D2"
+            ]
+          },
+          {
+            "step": "confirm 9.6 without a reason",
+            "confirm": {
+              "value": 9600000,
+              "reason": ""
+            },
+            "status": "HOLD",
+            "desk": null,
+            "rules": [
+              "B2",
+              "B8"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 35 details.",
+        "[Quote check, plain code] Checked 35 quotes. Each one is really in the document.",
+        "[Second reader, a different model] Read the insured value separately, without seeing the first answer. Same result: $9.6m on the form, $10.7m on the locations sheet.",
+        "[Duplicate check, plain code] Looked in the policy system. This business is not there yet.",
+        "[Rule B2, plain code] The insured value does not match: Schedule of values $10.7m, Application form $9.6m, Total written on the sheet $10.7m. Stopped until this is settled.",
+        "[Authority rule, plain code] Depending on the answer, this goes to: Underwriter or Senior underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] Added up 3 locations: $10.7m.",
+        "[Investigator] Looked again at the covering note.",
+        "[Investigator] Tried each possible answer for “insured value”. It changes who can decide.",
+        "[Investigator] Matched the $1.1m gap to “New CNC line” at Turnbull Lane, in the locations sheet and the covering note."
+      ],
+      "investigation": {
+        "gap": {
+          "item": "New CNC line",
+          "amount": 1100000,
+          "evidence": [
+            {
+              "id": "L53",
+              "place": "row 8",
+              "quote": " | New CNC line | At location 3 |  | $1,100,000 |  | $1,100,000",
+              "document": "schedule-of-values.xlsx"
+            },
+            {
+              "id": "L31",
+              "place": "page 1",
+              "quote": "It has been a good year for them. A new CNC line went in at Turnbull Lane in October and is already running",
+              "document": "covering-note.pdf"
+            }
+          ],
+          "location": "Turnbull Lane"
+        },
+        "steps": 4,
+        "summary": "The insured totals differ because the schedule includes a new CNC line at Turnbull Lane that was omitted from the application form.",
+        "rejected": [],
+        "unresolved": [],
+        "broker_question": "Could you please confirm if the insured value should be $10,700,000 to include the new CNC line at Turnbull Lane, as stated in the schedule and covering note, rather than the $9,600,000 shown on the application form?"
+      },
+      "models": [
+        "Reader: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on Groq",
+        "Investigator: gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "id": "benning",
+      "passed": true,
+      "seconds": 30.1,
+      "runId": "625e3af9-fde7-4de8-9c10-9a92f3569a47",
+      "wrong": [],
+      "got": {
+        "businessClass": "hotel",
+        "scheduleValue": 8900000,
+        "formValue": 8900000,
+        "status": "EXCEPTION",
+        "desk": "senior",
+        "possibleDesks": "senior",
+        "rules": "C2, D2, D3",
+        "cruxes": "none",
+        "notWorthChasing": "none"
+      },
+      "want": {
+        "businessClass": "hotel",
+        "scheduleValue": 8900000,
+        "formValue": 8900000,
+        "status": "EXCEPTION",
+        "desk": "senior",
+        "possibleDesks": [
+          "senior"
+        ],
+        "rules": [
+          "C2",
+          "D2",
+          "D3"
+        ],
+        "cruxes": [],
+        "notWorthChasing": [],
+        "askBrokerFor": [],
+        "then": []
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 36 details.",
+        "[Quote check, plain code] Checked 36 quotes. Each one is really in the document.",
+        "[Second reader, a different model] Read the insured value separately, without seeing the first answer. Same result: $8.9m on the form, $8.9m on the locations sheet.",
+        "[Duplicate check, plain code] Looked in the policy system. This business is not there yet.",
+        "[Rule C2, plain code] 3 claims in 5 years.",
+        "[Rule D2, plain code] An insured value of $8.9m sets the starting desk.",
+        "[Rule D3, plain code] An exception goes one desk above, up to the Chief Underwriting Officer.",
+        "[Authority rule, plain code] This goes to: Senior underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] Checked the policy system again. This business is not there.",
+        "[Investigator] Added up 3 locations: $8.9m.",
+        "[Investigator] Ran the rules on these facts: ready to decide.",
+        "[Investigator] Found nothing else in doubt."
+      ],
+      "investigation": {
+        "gap": null,
+        "steps": 4,
+        "summary": "The insured value totals agree at $8.9m, but there is a claims count discrepancy between the form (1 claim) and the loss run (3 claims, including two at Benning Roanoke). The loss run is used, resulting in an exception due to 3 claims in 5 years.",
+        "rejected": [],
+        "unresolved": [],
+        "broker_question": null
+      },
+      "models": [
+        "Reader: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on Groq",
+        "Investigator: gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "id": "tolland",
+      "passed": true,
+      "seconds": 39.3,
+      "runId": "9fccf1dd-e2a3-4bc3-81c2-08581272c27f",
+      "wrong": [],
+      "got": {
+        "businessClass": "furniture making with spray finishing",
+        "scheduleValue": 6200000,
+        "formValue": 6200000,
+        "status": "OUTSIDE",
+        "desk": null,
+        "possibleDesks": "none",
+        "rules": "A3",
+        "cruxes": "none",
+        "notWorthChasing": "none"
+      },
+      "want": {
+        "businessClass": "furniture making with spray finishing",
+        "scheduleValue": 6200000,
+        "formValue": 6200000,
+        "status": "OUTSIDE",
+        "desk": null,
+        "possibleDesks": [],
+        "rules": [
+          "A3"
+        ],
+        "cruxes": [],
+        "notWorthChasing": [],
+        "askBrokerFor": [],
+        "then": []
+      },
+      "steps": [
+        "[Reader] Read all 3 documents and filled in 16 details.",
+        "[Quote check, plain code] Checked 16 quotes. Each one is really in the document.",
+        "[Second reader, a different model] Read the insured value separately, without seeing the first answer. Same result: $6.2m on the form, $6.2m on the locations sheet.",
+        "[Duplicate check, plain code] Looked in the policy system. This business is not there yet.",
+        "[Rule A3, plain code] We do not take this kind of business: furniture making with spray finishing.",
+        "[Investigator] Looked up “spray finishing” in the guide. Found A3.",
+        "[Investigator] Checked the policy system again. This business is not there.",
+        "[Investigator] Found nothing else in doubt."
+      ],
+      "investigation": {
+        "gap": null,
+        "steps": 3,
+        "summary": "The business class includes spray finishing, which is prohibited under appetite guide rule A3.",
+        "rejected": [],
+        "unresolved": [
+          "Prohibited business class: furniture making with spray finishing"
+        ],
+        "broker_question": null
+      },
+      "models": [
+        "Reader: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on Groq",
+        "Investigator: gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "id": "bexley",
+      "passed": true,
+      "seconds": 13.9,
+      "runId": "8c9553d8-19c9-445c-9dde-1f6028ebb0f0",
+      "wrong": [],
+      "got": {
+        "businessClass": "general warehouse",
+        "scheduleValue": 5400000,
+        "formValue": 5400000,
+        "status": "EXCEPTION",
+        "desk": "senior",
+        "possibleDesks": "senior",
+        "rules": "C4, D2, D3",
+        "cruxes": "priorRecord",
+        "notWorthChasing": "none"
+      },
+      "want": {
+        "businessClass": "general warehouse",
+        "scheduleValue": 5400000,
+        "formValue": 5400000,
+        "status": "EXCEPTION",
+        "desk": "senior",
+        "possibleDesks": [
+          "senior"
+        ],
+        "rules": [
+          "C4",
+          "D2",
+          "D3"
+        ],
+        "cruxes": [
+          "priorRecord"
+        ],
+        "notWorthChasing": [],
+        "askBrokerFor": [
+          "priorRecord"
+        ],
+        "then": [
+          {
+            "step": "clean 3 year record supplied",
+            "priorRecord": {
+              "years": 3,
+              "claims": []
+            },
+            "status": "WITHIN",
+            "desk": "underwriter",
+            "rules": [
+              "D2"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 25 details.",
+        "[Quote check, plain code] Checked 25 quotes. Each one is really in the document.",
+        "[Second reader, a different model] Read the insured value separately, without seeing the first answer. Same result: $5.4m on the form, $5.4m on the locations sheet.",
+        "[Duplicate check, plain code] Looked in the policy system. This business is not there yet.",
+        "[Rule C4, plain code] Under 3 years in business. Too new to know.",
+        "[Rule D2, plain code] An insured value of $5.4m sets the starting desk.",
+        "[Rule D3, plain code] An exception goes one desk above, up to the Chief Underwriting Officer.",
+        "[Authority rule, plain code] This goes to: Senior underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] Tried each possible answer for “loss record from the owners' earlier business”. It changes who can decide.",
+        "[Investigator] Added up 2 locations: $5.4m.",
+        "[Investigator] Wrote one question for the broker. Left everything else alone."
+      ],
+      "investigation": {
+        "gap": null,
+        "steps": 3,
+        "summary": "The submission is under three years in business, and the outcome depends on whether the loss record from the owners' earlier business is supplied and clean.",
+        "rejected": [],
+        "unresolved": [
+          "priorRecord"
+        ],
+        "broker_question": "Could you please provide the loss record from the owners' earlier business?"
+      },
+      "models": [
+        "Reader: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on Groq",
+        "Investigator: gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "id": "orrin",
+      "passed": true,
+      "seconds": 33.6,
+      "runId": "a074d56a-a342-461b-80a4-e591843e0823",
+      "wrong": [],
+      "got": {
+        "businessClass": "cold storage",
+        "scheduleValue": 14800000,
+        "formValue": 14800000,
+        "status": "HOLD",
+        "desk": null,
+        "possibleDesks": "senior",
+        "rules": "D1",
+        "cruxes": "none",
+        "notWorthChasing": "none"
+      },
+      "want": {
+        "businessClass": "cold storage",
+        "scheduleValue": 14800000,
+        "formValue": 14800000,
+        "status": "HOLD",
+        "desk": null,
+        "possibleDesks": [
+          "senior"
+        ],
+        "rules": [
+          "D1"
+        ],
+        "cruxes": [],
+        "notWorthChasing": [],
+        "askBrokerFor": [],
+        "then": [
+          {
+            "step": "a person clears the duplicate",
+            "clearDuplicate": true,
+            "status": "WITHIN",
+            "desk": "senior",
+            "rules": [
+              "D2"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        "[Reader] Read all 4 documents and filled in 25 details.",
+        "[Quote check, plain code] Checked 25 quotes. Each one is really in the document.",
+        "[Second reader, a different model] Read the insured value separately, without seeing the first answer. Same result: $14.8m on the form, $14.8m on the locations sheet.",
+        "[Duplicate check, plain code] This business is already in the policy system, sent by Carrow Partners.",
+        "[Rule D1, plain code] This business is already in the policy system, sent by Carrow Partners. A person decides which broker holds it. Stopped until this is settled.",
+        "[Authority rule, plain code] This goes to: Senior underwriter. An underwriter’s limit is $10m.",
+        "[Investigator] This business is already in the policy system, from Carrow Partners.",
+        "[Investigator] Added up 2 locations: $14.8m.",
+        "[Investigator] Found nothing else in doubt."
+      ],
+      "investigation": {
+        "gap": null,
+        "steps": 3,
+        "summary": "The insured value totals agree at 14,800,000. The submission is on hold because the business is already in the policy system under Carrow Partners.",
+        "rejected": [],
+        "unresolved": [
+          "Duplicate policy held by Carrow Partners"
+        ],
+        "broker_question": null
+      },
+      "models": [
+        "Reader: gemini-3.5-flash-lite",
+        "Second reader: openai/gpt-oss-120b on OpenRouter",
+        "Investigator: gemini-3.5-flash-lite"
+      ]
+    }
+  ]
+}
